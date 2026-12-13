@@ -33,10 +33,14 @@ const otherClients = OTHER_CLIENTS.filter(
     (client) => !KNOWN_CLIENTS.includes(client) && !client.startsWith('Perfect Web Team')
 );
 
-// Art direction for the hero photo: the landscape photo fades into the hero from
-// 50rem (same breakpoint as .hero in components.css), a square crop below that.
+// Art direction for the hero photo: the landscape photo from
+// 30rem (same breakpoint as .hero__photo in components.css), a square crop below that.
 const HERO_SOURCES = [
-    { ...PORTRAIT.wide, media: '(min-width: 50rem)', sizes: 'clamp(54rem, 80vw, 80rem)' },
+    {
+        ...PORTRAIT.wide,
+        media: '(min-width: 30rem)',
+        sizes: '(min-width: 44rem) clamp(54rem, 80vw, 80rem), 100vw'
+    },
     { ...PORTRAIT.square, media: undefined, sizes: '100vw' }
 ].flatMap(({ src, widths, media, sizes }) =>
     (['avif', 'webp', 'jpg'] as const).map((ext) => ({

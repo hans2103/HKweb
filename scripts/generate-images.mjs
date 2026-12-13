@@ -83,7 +83,7 @@ await variants(
     await sharp(PHOTO).extract({ left: 872, top: 0, width: 1952, height: 1952 }).toBuffer(),
     'public/images/portret',
     'hans-2020-vierkant',
-    [480, 720, 960],
+    [480, 750, 960],
     (width) => ({ width })
 );
 

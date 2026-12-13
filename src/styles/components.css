@@ -289,16 +289,53 @@
         }
     }
 
-    /* Wider than the photo reaches: fade the right edge as well. */
-    @media (min-width: 120rem) {
-        .hero__photo img {
-            mask-image: linear-gradient(
-                to right,
-                transparent 4%,
-                #000 42%,
-                #000 78%,
-                transparent 99%
+    /*
+     * Room for the whole photo, both shoulders included, against the right edge.
+     * The gradient continues the wall: colours sampled from the photo's left edge.
+     */
+    @media (min-width: 80rem) {
+        .hero {
+            background: linear-gradient(
+                #303c49,
+                #384755 15%,
+                #3e4b58 30%,
+                #3c4854 45%,
+                #37414d 60%,
+                #2f3945 75%,
+                #262d35 90%,
+                #181e26
             );
+        }
+
+        .hero__photo {
+            inset-inline: auto max(0px, 50% - 60rem);
+            inline-size: auto;
+            translate: none;
+        }
+
+        .hero__photo img {
+            inline-size: auto;
+            aspect-ratio: 3 / 2;
+            mask-image: linear-gradient(to right, transparent, #000 48%);
+        }
+
+        /* Keeps the heading clear of the face. */
+        .hero__text {
+            max-inline-size: 35rem;
+        }
+
+        .hero::before {
+            background: linear-gradient(
+                color-mix(in srgb, var(--color-hero) 55%, transparent),
+                transparent
+            );
+        }
+    }
+
+    /* Wider than the photo reaches: fade the right edge as well. */
+    @media (min-width: 120.0625rem) {
+        .hero__photo img {
+            mask-image: linear-gradient(to right, transparent, #000 48%, #000 80%, transparent);
         }
     }
 

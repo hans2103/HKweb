@@ -6,9 +6,13 @@ import Picture from './Picture.astro';
 
 interface Props {
     entry: CollectionEntry<'werk'>;
+    /** Heading level of the title: h4 inside a group with its own h3. */
+    level?: 3 | 4;
 }
 
-const { data, id } = Astro.props.entry;
+const { entry, level = 3 } = Astro.props;
+const { data, id } = entry;
+const Title = `h${level}` as 'h3' | 'h4';
 // A project with a case page links there; the others link to the live site.
 const href = data.case ? `/werk/${id}` : data.url;
 ---
@@ -17,14 +21,14 @@ const href = data.case ? `/werk/${id}` : data.url;
     <Picture
         src={werkImage(data.image)}
         widths={WERK_WIDTHS}
-        sizes="(min-width: 75rem) 18rem, (min-width: 40rem) 30vw, 45vw"
+        sizes="(min-width: 75rem) 24rem, (min-width: 40rem) 33vw, 90vw"
         alt=""
         width={480}
         height={300}
     />
-    <h3>
+    <Title class="card__title">
         <a href={href}>{data.title}</a>
-    </h3>
+    </Title>
     <p>
         {data.tech.join(', ')} · {data.summary}
     </p>

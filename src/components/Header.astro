@@ -5,10 +5,10 @@ import { pagePath } from '../lib/url';
 // Section links point at the homepage; on the homepage itself they stay in-page.
 const home = pagePath(Astro.url) === '/' ? '' : '/';
 const links = [
+    { href: `${home}#over`, label: 'Over Hans' },
     { href: `${home}#werk`, label: 'Werk' },
     { href: `${home}#vragen`, label: 'Vragen' },
     { href: `${home}#diensten`, label: 'Diensten' },
-    { href: `${home}#kennis`, label: 'Over Hans' },
     { href: `${home}#contact`, label: 'Contact' }
 ];
 ---

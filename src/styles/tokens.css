@@ -20,13 +20,14 @@
         --color-accent-hover: light-dark(#1f3f7d, #bcd0f7);
         --color-rule: light-dark(#b4b9bf, #444a51);
         --color-rule-subtle: light-dark(#e2e4e7, #2f3439);
-        --color-inverse-bg: light-dark(#22262b, #0c0d0f);
+        /* Deep blue of the shirt in the hero photo. */
+        --color-inverse-bg: light-dark(#1a2750, #131c39);
         --color-inverse-text: light-dark(#ffffff, #eceef0);
         --color-inverse-muted: light-dark(#d6d9dd, #c4c8cd);
-        --color-inverse-subtle: light-dark(#a3a9b0, #a0a6ad);
+        --color-inverse-subtle: light-dark(#aab4cc, #a5afc8);
         --color-inverse-accent: light-dark(#94b4f2, #94b4f2);
         --color-inverse-accent-hover: light-dark(#bcd0f7, #bcd0f7);
-        --color-inverse-rule: light-dark(#5d646d, #2f3439);
+        --color-inverse-rule: light-dark(#4a5a8c, #34426f);
         --color-button: light-dark(#22262b, #eceef0);
         --color-button-text: light-dark(#ffffff, #15171a);
         --color-cta: light-dark(#3b6fce, #3b6fce);
@@ -34,6 +35,12 @@
         /* The blue of the HKweb logo tile, with the white signature on it. */
         --color-brand: light-dark(#3b6fce, #3b6fce);
         --color-brand-text: light-dark(#ffffff, #ffffff);
+        /* The studio backdrop in the hero photo, which fades into it. */
+        --color-hero: light-dark(#2b3642, #1f2831);
+        --color-hero-text: light-dark(#ffffff, #ffffff);
+        --color-hero-muted: light-dark(#dbe3ec, #d3dce6);
+        --color-light: light-dark(#ffffff, #ffffff);
+        --color-light-text: light-dark(#1a2750, #1a2750);
 
         /* System fonts: nothing to download. */
         --font-sans:
@@ -61,7 +68,7 @@
 
         --container: 77.5rem;
         --measure: 40rem;
-        --radius: 0.5rem;
+        --radius: 0.75rem;
         --radius-s: 0.25rem;
         --tap: 2.75rem;
     }

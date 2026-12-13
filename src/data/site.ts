@@ -44,6 +44,17 @@ export const SKILLS = [
     'Hosting en serverbeheer'
 ];
 
+// Well-known names, right below the hero on the homepage.
+export const KNOWN_CLIENTS = [
+    'NPO',
+    'Exact',
+    'ANWB Golf',
+    'SPAR',
+    'ROC Nijmegen',
+    'Drents Archief',
+    'Oeteldonksche Club'
+];
+
 // Clients without a screenshot card on the homepage.
 export const OTHER_CLIENTS = [
     'Perfect Web Team (vaste opdrachtgever sinds 2014)',

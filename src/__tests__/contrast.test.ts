@@ -48,7 +48,10 @@ const PAIRS = [
     ['color-inverse-accent-hover', 'color-inverse-bg'],
     ['color-button-text', 'color-button'],
     ['color-cta-text', 'color-cta'],
-    ['color-brand-text', 'color-brand']
+    ['color-brand-text', 'color-brand'],
+    ['color-hero-text', 'color-hero'],
+    ['color-hero-muted', 'color-hero'],
+    ['color-light-text', 'color-light']
 ];
 
 describe('colour contrast', () => {

@@ -5,6 +5,7 @@ import Picture from '../components/Picture.astro';
 import WerkCard from '../components/WerkCard.astro';
 import {
     EXTENSIONS,
+    KNOWN_CLIENTS,
     OG_IMAGE,
     OTHER_CLIENTS,
     PERSON_NAME,
@@ -18,11 +19,33 @@ import {
     TALKS
 } from '../data/site';
 import Base from '../layouts/Base.astro';
-import { PORTRAIT, PORTRAIT_WIDTHS, WERK_WIDTHS, werkImage } from '../lib/images';
+import { PORTRAIT, WERK_WIDTHS, werkImage } from '../lib/images';
 
 const werk = (await getCollection('werk')).sort((a, b) => a.data.order - b.data.order);
 const featured = werk.find((entry) => entry.data.featured);
 const others = werk.filter((entry) => entry !== featured);
+const isTeam = (entry: (typeof werk)[number]) => entry.data.relation === 'met Perfect Web Team';
+const own = others.filter((entry) => !isTeam(entry));
+const team = others.filter(isTeam);
+
+// Named elsewhere on this page already.
+const otherClients = OTHER_CLIENTS.filter(
+    (client) => !KNOWN_CLIENTS.includes(client) && !client.startsWith('Perfect Web Team')
+);
+
+// Art direction for the hero photo: the landscape photo fades into the hero from
+// 50rem (same breakpoint as .hero in components.css), a square crop below that.
+const HERO_SOURCES = [
+    { ...PORTRAIT.wide, media: '(min-width: 50rem)', sizes: 'clamp(54rem, 80vw, 80rem)' },
+    { ...PORTRAIT.square, media: undefined, sizes: '100vw' }
+].flatMap(({ src, widths, media, sizes }) =>
+    (['avif', 'webp', 'jpg'] as const).map((ext) => ({
+        type: ext === 'jpg' ? 'image/jpeg' : `image/${ext}`,
+        media,
+        sizes,
+        srcset: widths.map((w) => `${src}-${w}.${ext} ${w}w`).join(', ')
+    }))
+);
 
 // One schema.org @graph with @id references, so search engines and AI
 // assistants see the page, the person, the business and the work as linked
@@ -102,62 +125,89 @@ const jsonLd = {
 ---
 
 <Base ogType="profile" jsonLd={jsonLd}>
-    <section class="intro container" aria-labelledby="intro-titel">
-        <div class="intro__text">
-            <p class="byline">
-                Hoi, ik ben {PERSON_NAME}. Frontend developer in Eersel, beschikbaar voor freelance
-                projecten.
-            </p>
-            <h1 id="intro-titel">
-                Ik bouw frontends voor Joomla en Magento die snel zijn, en voor iedereen werken.
-            </h1>
-            <p class="intro__lead">
-                Mijn eerste website maakte ik in 1995, HKweb bestaat sinds 2005. Nog steeds word ik
-                blij van een pagina die meteen laadt en die iedereen kan gebruiken. Ik werk met
-                Joomla, Magento (Hyvä) en Craft CMS, voor eigen klanten en als vaste kracht voor
-                Perfect Web Team. CSS is mijn favoriete gereedschap. Wat ik bouw, host en beheer ik
-                ook zelf, dus je hebt één aanspreekpunt.
-            </p>
-            <a class="button" href={`mailto:${SITE_EMAIL}?subject=Check%20van%20mijn%20site`}>
-                Vraag een check van je site aan
-            </a>
+    <section class="hero" aria-labelledby="intro-titel">
+        <picture class="hero__photo">
+            {HERO_SOURCES.map(({ type, media, srcset, sizes }) => (
+                <source type={type} media={media} srcset={srcset} sizes={sizes} />
+            ))}
+            <img
+                src={`${PORTRAIT.square.src}-720.jpg`}
+                alt={`${PERSON_NAME}, glimlachend, in een blauw overhemd met een blauw gebreid vest`}
+                width={960}
+                height={960}
+                loading="eager"
+                fetchpriority="high"
+            />
+        </picture>
+        <div class="hero__body container">
+            <div class="hero__text">
+                <p class="hero__byline">
+                    Hoi, ik ben {PERSON_NAME}. Frontend developer in Eersel, beschikbaar voor
+                    freelance projecten.
+                </p>
+                <h1 id="intro-titel">
+                    Ik bouw frontends voor Joomla en Magento die snel zijn, en voor iedereen werken.
+                </h1>
+                <p class="hero__actions">
+                    <a
+                        class="button button--light"
+                        href={`mailto:${SITE_EMAIL}?subject=Check%20van%20mijn%20site`}>
+                        Vraag een check van je site aan
+                    </a>
+                    <a class="hero__link" href="#werk">
+                        Bekijk mijn werk
+                    </a>
+                </p>
+            </div>
         </div>
-        <Picture
-            src={PORTRAIT}
-            widths={PORTRAIT_WIDTHS}
-            sizes="clamp(10rem, 30vw, 20rem)"
-            alt={`${PERSON_NAME}, glimlachend, in een blauw overhemd met een grijs gebreid vest`}
-            width={640}
-            height={800}
-            loading="eager"
-            fetchpriority="high"
-            class="intro__portret"
-        />
     </section>
 
-    <section class="section section--surface" aria-labelledby="cijfers-titel">
-        <div class="container split">
-            <h2 id="cijfers-titel" class="muted">
-                Wat ik beloof, laat deze site zien:
-            </h2>
-            <dl class="stats">
-                <div>
-                    <dt>100</dt>
-                    <dd>Lighthouse prestaties</dd>
-                </div>
-                <div>
-                    <dt>100</dt>
-                    <dd>Lighthouse toegankelijkheid</dd>
-                </div>
-                <div>
-                    <dt>0 KB</dt>
-                    <dd>JavaScript</dd>
-                </div>
-                <div>
-                    <dt>0</dt>
-                    <dd>externe verzoeken</dd>
-                </div>
-            </dl>
+    <section class="known" aria-labelledby="bekend-titel">
+        <div class="container">
+            <h2 id="bekend-titel">Onder andere voor</h2>
+            <ul>
+                {KNOWN_CLIENTS.map((client) => (
+                    <li>{client}</li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <section id="over" class="section section--surface" aria-labelledby="over-titel">
+        <div class="container about">
+            <div class="flow">
+                <h2 id="over-titel">Happy frontend developer</h2>
+                <p class="about__lead">
+                    Mijn eerste website maakte ik in 1995, HKweb bestaat sinds 2005. Nog steeds word
+                    ik blij van een pagina die meteen laadt en die iedereen kan gebruiken.
+                </p>
+                <p class="muted">
+                    Ik werk met Joomla, Magento (Hyvä) en Craft CMS, voor eigen klanten en als vaste
+                    kracht voor Perfect Web Team. CSS is mijn favoriete gereedschap. Wat ik bouw,
+                    host en beheer ik ook zelf, dus je hebt één aanspreekpunt.
+                </p>
+            </div>
+            <div class="promise">
+                <h3>Wat ik beloof, laat deze site zien:</h3>
+                <dl class="stats">
+                    <div>
+                        <dt>100</dt>
+                        <dd>Lighthouse prestaties</dd>
+                    </div>
+                    <div>
+                        <dt>100</dt>
+                        <dd>Lighthouse toegankelijkheid</dd>
+                    </div>
+                    <div>
+                        <dt>0 KB</dt>
+                        <dd>JavaScript</dd>
+                    </div>
+                    <div>
+                        <dt>0</dt>
+                        <dd>externe verzoeken</dd>
+                    </div>
+                </dl>
+            </div>
         </div>
     </section>
 
@@ -196,14 +246,24 @@ const jsonLd = {
             )}
 
             <ul class="werk-grid">
-                {others.map((entry) => (
+                {own.map((entry) => (
                     <WerkCard entry={entry} />
                 ))}
             </ul>
 
+            <div class="team">
+                <h3>Samen met Perfect Web Team</h3>
+                <p class="muted">Sinds 2014 werk ik als vaste kracht mee aan grotere sites.</p>
+                <ul class="werk-grid werk-grid--small">
+                    {team.map((entry) => (
+                        <WerkCard entry={entry} level={4} />
+                    ))}
+                </ul>
+            </div>
+
             <div class="clients">
                 <h3>Ook gewerkt voor</h3>
-                <p>{OTHER_CLIENTS.join(' · ')}</p>
+                <p>{otherClients.join(', ')}</p>
             </div>
         </div>
     </section>
@@ -241,7 +301,7 @@ const jsonLd = {
     <section id="diensten" class="section" aria-labelledby="diensten-titel">
         <div class="container">
             <h2 id="diensten-titel">Diensten</h2>
-            <div class="columns">
+            <div class="columns columns--wide">
                 <article class="service">
                     <h3>Sitecheck</h3>
                     <p>
@@ -317,12 +377,12 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="contact" class="section" aria-labelledby="contact-titel">
+    <section id="contact" class="section section--brand" aria-labelledby="contact-titel">
         <div class="container contact">
             <h2 id="contact-titel">
                 Stuur me je URL. Ik vertel je eerlijk wat er goed is, en wat beter kan.
             </h2>
-            <a class="button button--cta" href={`mailto:${SITE_EMAIL}`}>
+            <a class="button button--light" href={`mailto:${SITE_EMAIL}`}>
                 {SITE_EMAIL}
             </a>
         </div>

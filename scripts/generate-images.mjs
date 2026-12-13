@@ -5,7 +5,7 @@
 //   - project screenshots: images/werk/<slug>.jpg  → public/images/werk/<slug>-<w>.<ext>
 //   - before/after shots:  images/werk/screens/<name>-<desktop|mobiel>.jpg
 //                          → public/images/werk/screens/<name>-<desktop|mobiel>-<w>.<ext>
-//   - portrait:            public/images/Hans-2020.jpg → public/images/portret/hans-2020-<w>.<ext>
+//   - portrait:            public/images/Hans-2020.jpg → public/images/portret/hans-2020-<breed|vierkant>-<w>.<ext>
 //   - share image:         public/images/Hans-2020.jpg → public/images/og/hans-2020-1200x630.jpg
 //   - favicons:            images/logo/hkweb-icon.svg → public/favicon/*.png + favicon.ico
 //
@@ -74,19 +74,18 @@ for (const file of (await readdir('images/werk/screens')).filter((f) => f.endsWi
     );
 }
 
-// Portrait for the homepage intro: a 4:5 crop of the landscape photo, centred on
-// the face (about 55% across), shown at most ~20rem wide.
-const PORTRAIT_CROP = { left: 952, top: 0, width: 1792, height: 2240 };
-await mkdir('public/images/portret', { recursive: true });
-for (const width of [320, 480, 640]) {
-    for (const [ext, encode] of Object.entries(FORMATS)) {
-        const file = `public/images/portret/hans-2020-${width}.${ext}`;
-        const { size } = await encode(sharp(PHOTO).extract(PORTRAIT_CROP).resize({ width })).toFile(
-            file
-        );
-        log(file, size);
-    }
-}
+// Photo for the homepage hero: the whole landscape photo beside the text, and a
+// square crop around the face (about 55% across) for narrow screens.
+await variants(PHOTO, 'public/images/portret', 'hans-2020-breed', [960, 1440, 1920], (width) => ({
+    width
+}));
+await variants(
+    await sharp(PHOTO).extract({ left: 872, top: 0, width: 1952, height: 1952 }).toBuffer(),
+    'public/images/portret',
+    'hans-2020-vierkant',
+    [480, 720, 960],
+    (width) => ({ width })
+);
 
 // Share image for og:image / twitter:image (1.91:1).
 const OG_FILE = 'public/images/og/hans-2020-1200x630.jpg';

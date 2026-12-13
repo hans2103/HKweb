@@ -5,7 +5,7 @@ export const WERK_WIDTHS = [480, 960];
 // crop above the text on narrow screens.
 export const PORTRAIT = {
     wide: { src: '/images/portret/hans-2020-breed', widths: [960, 1440, 1920] },
-    square: { src: '/images/portret/hans-2020-vierkant', widths: [480, 720, 960] }
+    square: { src: '/images/portret/hans-2020-vierkant', widths: [480, 750, 960] }
 } as const;
 
 // Before/after screenshots (images/werk/screens/): widths and the intrinsic size

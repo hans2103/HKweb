@@ -49,7 +49,7 @@ export const KNOWN_CLIENTS = [
     'NPO',
     'Exact',
     'ANWB Golf',
-    'SPAR',
+    'GGNet',
     'ROC Nijmegen',
     'Drents Archief',
     'Oeteldonksche Club'
@@ -59,14 +59,14 @@ export const KNOWN_CLIENTS = [
 export const OTHER_CLIENTS = [
     'Perfect Web Team (vaste opdrachtgever sinds 2014)',
     'ANWB Golf',
-    'SPAR',
-    'GGnet',
+    'GGNet',
     'Valiz',
     'PLCdirect',
     'Move to Match',
     'Vepo',
     'Van Maanen Montage',
-    'Fanfare De Vooruitgang'
+    'Fanfare De Vooruitgang',
+    'SPAR'
 ];
 
 // Own open-source Joomla extensions, maintained for Joomla 5/6. Leave out the

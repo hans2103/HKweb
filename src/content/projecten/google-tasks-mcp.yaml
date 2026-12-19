@@ -1,0 +1,87 @@
+repo: google-tasks-mcp
+category: tools
+licence: MIT
+notesLang: nl
+related: [public-mcp]
+
+nl:
+    name: Google Tasks MCP
+    summary: Laat Claude je taken lezen, toevoegen en afvinken. Verwijderen kan niet.
+    from: '“Zet melk halen op mijn lijst”'
+    to: taak in Google Tasks
+    works: macOS
+    headline: Claude houdt je takenlijst bij, zonder iets te wissen
+    lead: >-
+        Een kleine MCP-server op je eigen Mac waarmee Claude bij Google Tasks kan. Je inloggegevens
+        staan in de sleutelhanger van macOS.
+    problem: >-
+        Tijdens een gesprek met Claude ontstaan er vijf actiepunten. Die typ je daarna zelf over in je
+        takenlijst, of je vergeet ze.
+    does:
+        - >-
+            Claude kan je lijsten en taken lezen, taken toevoegen, aanpassen en afvinken. De server laat
+            geen verzoeken door om iets te verwijderen.
+        - >-
+            Alles draait op je eigen computer, met je eigen Google-project. Er zit geen dienst van mij
+            tussen en de server houdt geen logboek bij.
+    needs:
+        - name: Onofficieel
+          value: Geen product van Google of Anthropic
+        - name: Computer
+          value: macOS met Node 24 of nieuwer
+        - name: Account
+          value: Een eigen project in Google Cloud
+          note: De README legt stap voor stap uit hoe je dat maakt.
+        - name: Assistent
+          value: Claude Code of de desktopapp van Claude
+    install:
+        - text: Haal de code op en installeer wat erbij hoort.
+          code: |
+              git clone https://github.com/hans2103/google-tasks-mcp.git
+              cd google-tasks-mcp
+              npm ci
+        - >-
+            Maak een Google-project aan en download het JSON-bestand met de gegevens. De README wijst je
+            de weg.
+        - text: Log één keer in en meld de server aan bij Claude, zoals in de README staat.
+          code: npm run login -- ~/Downloads/bestand.json
+
+en:
+    name: Google Tasks MCP
+    summary: Lets Claude read, add and complete your tasks. It can’t delete them.
+    from: '“Put buy milk on my list”'
+    to: a task in Google Tasks
+    works: macOS
+    headline: Claude keeps your task list, without deleting anything
+    lead: >-
+        A small MCP server on your own Mac that gives Claude access to Google Tasks. Your sign-in details
+        are kept in the macOS keychain.
+    problem: >-
+        A conversation with Claude ends in five things to do. You then type them into your task list
+        yourself, or forget them.
+    does:
+        - >-
+            Claude can read your lists and tasks, and add, change and complete tasks. The server lets no
+            requests through that delete something.
+        - >-
+            Everything runs on your own computer, with your own Google project. There is no service of
+            mine in between and the server keeps no logs.
+    needs:
+        - name: Unofficial
+          value: Not a product of Google or Anthropic
+        - name: Computer
+          value: macOS with Node 24 or newer
+        - name: Account
+          value: Your own project in Google Cloud
+          note: The README explains step by step how to create it, in Dutch.
+        - name: Assistant
+          value: Claude Code or the Claude desktop app
+    install:
+        - text: Get the code and install what it needs.
+          code: |
+              git clone https://github.com/hans2103/google-tasks-mcp.git
+              cd google-tasks-mcp
+              npm ci
+        - Create a Google project and download the JSON file with the details. The README shows the way.
+        - text: Sign in once and register the server with Claude, as described in the README.
+          code: npm run login -- ~/Downloads/file.json

@@ -1,0 +1,76 @@
+repo: plg_system_googletagmanager
+category: joomla
+licence: GPL-3.0
+notesLang: en
+related: [youtube, imagekit]
+
+nl:
+    name: Google Tag Manager
+    summary: Tag Manager met een eigen cookiemelding en Consent Mode v2.
+    from: nog geen keuze gemaakt
+    to: geen meetcookies
+    works: Joomla 6
+    headline: Meten met Tag Manager, pas als je bezoeker dat goed vindt
+    lead: >-
+        Een plugin die Google Tag Manager op je Joomla-site zet, met een eigen cookiemelding die de
+        keuze van je bezoeker doorgeeft aan Google.
+    problem: >-
+        Je wilt weten hoe je site wordt gebruikt, maar ook netjes om toestemming vragen. Een losse
+        cookiedienst kost geld per maand, laadt extra scripts en past zelden bij je vormgeving.
+    does:
+        - >-
+            De melding vraagt apart om toestemming voor statistieken en marketing. Tot die tijd
+            staat Consent Mode v2 op geweigerd. Je kunt Tag Manager ook pas laten laden nadat iemand
+            akkoord gaat.
+        - >-
+            Gebruik je een eigen meetserver of de Google tag gateway van bijvoorbeeld Cloudflare? Dat
+            stel je in met een paar velden. Ook een testomgeving van Tag Manager werkt.
+    needs:
+        - name: Website
+          value: Joomla 6
+        - name: Server
+          value: PHP 8.3 of nieuwer
+        - name: Account
+          value: Google Tag Manager
+          note: Je vult de container-ID in, bijvoorbeeld `GTM-XXXXXXX`.
+        - name: Optioneel
+          value: Een eigen meetserver (server-side tagging) of Google tag gateway
+    install:
+        - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
+        - Open `System - Google Tag Manager` bij Systeem → Plugins en zet de plugin aan.
+        - Vul je container-ID in en kies of je de ingebouwde cookiemelding gebruikt.
+
+en:
+    name: Google Tag Manager
+    summary: Tag Manager with its own cookie banner and Consent Mode v2.
+    from: no choice made yet
+    to: no tracking cookies
+    works: Joomla 6
+    headline: Measure with Tag Manager, once your visitor agrees
+    lead: >-
+        A plugin that adds Google Tag Manager to your Joomla site, with its own cookie banner that
+        passes your visitor’s choice on to Google.
+    problem: >-
+        You want to know how your site is used, and ask for consent properly. A separate cookie
+        service costs money every month, loads extra scripts and rarely fits your design.
+    does:
+        - >-
+            The banner asks for consent to analytics and marketing separately. Until then, Consent
+            Mode v2 is set to denied. You can also have Tag Manager load only after someone agrees.
+        - >-
+            Do you use your own tagging server, or the Google tag gateway from Cloudflare, for
+            example? You set that up in a few fields. Tag Manager environments work too.
+    needs:
+        - name: Website
+          value: Joomla 6
+        - name: Server
+          value: PHP 8.3 or newer
+        - name: Account
+          value: Google Tag Manager
+          note: You fill in the container ID, for example `GTM-XXXXXXX`.
+        - name: Optional
+          value: Your own tagging server (server-side tagging) or Google tag gateway
+    install:
+        - Download `{zip}` from GitHub and upload it via System → Install → Extensions.
+        - Open `System - Google Tag Manager` under System → Plugins and enable the plugin.
+        - Fill in your container ID and choose whether to use the built-in cookie banner.

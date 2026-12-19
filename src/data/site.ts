@@ -32,6 +32,11 @@ export const SOCIAL_PROFILES = [
     { label: 'Behance', url: 'https://www.behance.net/hans2103' }
 ];
 
+// Where visitors can support the open-source work, for example
+// https://github.com/sponsors/hans2103. Set it as an environment variable in Vercel
+// once that page exists; until then the site doesn't ask.
+export const SPONSOR_URL = process.env.SPONSOR_URL;
+
 export const SKILLS = [
     'Joomla',
     'Magento',
@@ -69,53 +74,6 @@ export const OTHER_CLIENTS = [
     'SPAR'
 ];
 
-// Own open-source Joomla extensions, maintained for Joomla 5/6. Leave out the
-// archived Joomla 3 ones (canonicalurl, SocialMetaTags, mod_meetup, mod_ecwid_product).
-export const EXTENSIONS = [
-    {
-        name: 'Agent Ready',
-        repo: 'https://github.com/hans2103/plg_system_agentready',
-        summary: 'elke pagina ook als Markdown voor AI-agents, zonder betaalde CDN-functie'
-    },
-    {
-        name: 'Informanagement',
-        repo: 'https://github.com/hans2103/pkg_informanagement',
-        summary:
-            'het fiscale nieuws en de InforWijzers van Informanagement in Joomla, voor accountantskantoren'
-    },
-    {
-        name: 'Google Tag Manager',
-        repo: 'https://github.com/hans2103/plg_system_googletagmanager',
-        summary:
-            'Google Tag Manager laden met een eigen cookiemelding: niets meten voordat je kiest'
-    },
-    {
-        name: 'ImageKit',
-        repo: 'https://github.com/hans2103/plg_system_imagekit',
-        summary: 'afbeeldingen via een CDN, automatisch in het lichtste formaat en de juiste maat'
-    },
-    {
-        name: 'YouTube',
-        repo: 'https://github.com/hans2103/plg_content_youtube',
-        summary: 'YouTube-video’s die pas laden als je erop klikt'
-    },
-    {
-        name: 'Error 404',
-        repo: 'https://github.com/hans2103/plg_system_error404',
-        summary: 'een eigen 404-pagina per taal, die niet per ongeluk weg kan'
-    },
-    {
-        name: 'Sanitize filename',
-        repo: 'https://github.com/hans2103/plg_media-action_sanitizefilename',
-        summary: 'nette bestandsnamen bij het uploaden van media'
-    },
-    {
-        name: 'Max size',
-        repo: 'https://github.com/hans2103/plg_media-action_maxsize',
-        summary: 'te grote afbeeldingen automatisch kleiner maken bij het uploaden'
-    }
-];
-
 export const TALKS = [
     { title: 'Template overrides en JLayouts (workshop)', event: 'JoomlaDagen 2019' },
     { title: 'Bootstrap 3 in Joomla', event: 'JoomlaDagen 2015' },
@@ -123,8 +81,8 @@ export const TALKS = [
     { title: 'Magento theme: set the basics right', event: 'Meet Magento 2012' }
 ];
 
-// Pages that are not built from the werk collection; llms.txt and the
-// sitemap read this list, so a new page must be added here too.
+// Pages that are not built from a collection; llms.txt and the sitemap read this
+// list, so a new page must be added here too.
 export const PAGES = [
     {
         path: '/',

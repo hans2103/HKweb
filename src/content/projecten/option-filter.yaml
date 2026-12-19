@@ -1,0 +1,74 @@
+repo: hans2103_magento2_optionfilter
+category: magento
+licence: MIT
+notesLang: en
+related: [agent-ready-magento, hyva-dashboard-google]
+
+nl:
+    name: Option Filter
+    summary: Verbergt uitverkochte maten en kleuren als een klant filtert.
+    from: filter op maat L, uitverkocht
+    to: product staat niet in de lijst
+    works: Magento 2.4
+    headline: Filteren op maat L toont alleen wat er in maat L is
+    lead: >-
+        Een module die bij het filteren kijkt naar de voorraad van elke maat en kleur. Wat uitverkocht
+        is, staat niet meer in de lijst.
+    problem: >-
+        Een klant filtert op maat L, klikt op een jas en leest dat maat L op is. Na drie keer is die
+        klant weg.
+    does:
+        - >-
+            Filtert iemand op maat M en rood, dan blijft een product alleen staan als precies die
+            combinatie op voorraad is. Zonder filter verdwijnt een product pas als alle varianten op
+            zijn.
+        - >-
+            Het werkt met de gewone voorraadgegevens van Magento, dus opnieuw indexeren is niet nodig.
+            Producten zonder varianten blijven zoals ze zijn. Ook geschikt voor Hyvä.
+    needs:
+        - name: Webshop
+          value: Magento 2.4, gemaakt op 2.4.6
+        - name: Server
+          value: PHP 8.1 of nieuwer, en Composer
+    install:
+        - text: Installeer de module met Composer.
+          code: |
+              composer require hans2103/magento2-optionfilter
+              bin/magento module:enable Hans2103_OptionFilter
+              bin/magento setup:upgrade
+              bin/magento cache:flush
+        - Er is niets in te stellen. Open een categorie en filter op een maat om het te zien.
+
+en:
+    name: Option Filter
+    summary: Hides sold-out sizes and colours when a customer filters.
+    from: filter on size L, sold out
+    to: product is not in the list
+    works: Magento 2.4
+    headline: Filtering on size L shows only what’s in stock in size L
+    lead: >-
+        A module that looks at the stock of every size and colour while a customer filters. What is sold
+        out is no longer in the list.
+    problem: >-
+        A customer filters on size L, clicks a coat and reads that size L is sold out. After three times
+        that customer is gone.
+    does:
+        - >-
+            When someone filters on size M and red, a product only stays if exactly that combination is
+            in stock. Without a filter, a product disappears only when all variants are sold out.
+        - >-
+            It uses Magento’s normal stock data, so there is no need to reindex. Products without
+            variants stay as they are. It works with Hyvä too.
+    needs:
+        - name: Shop
+          value: Magento 2.4, built on 2.4.6
+        - name: Server
+          value: PHP 8.1 or newer, and Composer
+    install:
+        - text: Install the module with Composer.
+          code: |
+              composer require hans2103/magento2-optionfilter
+              bin/magento module:enable Hans2103_OptionFilter
+              bin/magento setup:upgrade
+              bin/magento cache:flush
+        - There is nothing to set up. Open a category and filter on a size to see it.

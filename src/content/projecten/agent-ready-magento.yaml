@@ -1,0 +1,84 @@
+repo: hans2103_magento2_agentready
+category: magento
+licence: GPL-2.0+
+notesLang: en
+related: [agent-ready, option-filter]
+
+nl:
+    name: Agent Ready voor Magento
+    summary: Productpagina’s als Markdown, en een zoekfunctie die AI-agents kunnen gebruiken.
+    from: productpagina
+    to: Markdown voor AI-agents
+    works: Magento 2.4
+    headline: AI-agents lezen je producten en vinden ze ook
+    lead: >-
+        Een module die elke pagina van je webshop ook als schone tekst aanbiedt, en AI-agents laat
+        zoeken in je producten.
+    problem: >-
+        Een klant vraagt een AI-assistent om een product te zoeken. De assistent opent je shop en
+        verdwaalt in filters, scripts en knoppen. Bij de concurrent lukt het wel.
+    does:
+        - >-
+            Vraagt een agent om Markdown, dan krijgt hij de inhoud van de pagina met de
+            productgegevens. Klanten in een browser zien je shop zoals altijd. Ingelogde klanten
+            krijgen nooit de tekstversie.
+        - >-
+            Een agent in de browser van je klant kan via WebMCP zoeken in je producten en krijgt naam,
+            link en prijs terug. WebMCP is nieuw; nog niet elke browser kan het.
+    needs:
+        - name: Webshop
+          value: Magento 2.4
+        - name: Server
+          value: PHP 8.2 of nieuwer, en Composer
+        - name: Let op
+          value: Na installatie staat alles uit
+          note: Je kiest per winkel wat je aanzet, en leegt daarna de cache.
+    install:
+        - text: Installeer de module met Composer.
+          code: |
+              composer require hans2103/magento2-agentready
+              bin/magento module:enable Hans2103_AgentReady
+              bin/magento setup:upgrade
+        - >-
+            Ga naar Stores → Configuration → General → Agent Ready en zet aan wat je wilt gebruiken.
+        - text: Leeg de cache, ook die van Varnish als je die gebruikt.
+          code: bin/magento cache:flush
+
+en:
+    name: Agent Ready for Magento
+    summary: Product pages as Markdown, and a product search that AI agents can use.
+    from: product page
+    to: Markdown for AI agents
+    works: Magento 2.4
+    headline: AI agents read your products, and find them too
+    lead: >-
+        A module that also offers every page of your shop as clean text, and lets AI agents search your
+        products.
+    problem: >-
+        A customer asks an AI assistant to find a product. The assistant opens your shop and gets lost
+        in filters, scripts and buttons. At your competitor it works.
+    does:
+        - >-
+            When an agent asks for Markdown, it gets the content of the page with the product data.
+            Customers in a browser see your shop as always. Logged-in customers never get the text
+            version.
+        - >-
+            An agent in your customer’s browser can search your products through WebMCP and gets name,
+            link and price back. WebMCP is new; not every browser supports it yet.
+    needs:
+        - name: Shop
+          value: Magento 2.4
+        - name: Server
+          value: PHP 8.2 or newer, and Composer
+        - name: Note
+          value: Everything is off after installation
+          note: You choose what to enable for each store view, and flush the cache afterwards.
+    install:
+        - text: Install the module with Composer.
+          code: |
+              composer require hans2103/magento2-agentready
+              bin/magento module:enable Hans2103_AgentReady
+              bin/magento setup:upgrade
+        - Go to Stores → Configuration → General → Agent Ready and enable what you want to use.
+        - text: Flush the cache, and Varnish too if you use it.
+          code: bin/magento cache:flush

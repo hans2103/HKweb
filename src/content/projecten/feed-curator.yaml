@@ -1,0 +1,136 @@
+repo: pkg_feedcurator
+category: joomla
+licence: GPL-2.0+
+notesLang: nl
+related: [informanagement, public-mcp]
+image:
+    name: feed-curator-bron
+    width: 572
+    height: 772
+
+nl:
+    name: Feed Curator
+    summary: Haalt nieuws uit RSS-feeds op. Een bestuurslid plaatst het met één klik vanuit de mail.
+    from: bericht uit een RSS-feed
+    to: concept, klaar om te plaatsen
+    works: Joomla 5.2+ en 6
+    headline: Vers nieuws op je site, met één klik geplaatst
+    lead: >-
+        Een pakket dat nieuws uit RSS-feeds klaarzet als concept. Een bestuurslid kiest vanuit de
+        mail wat er op de site komt.
+    problem: >-
+        Er is genoeg nieuws dat je achterban wil lezen, maar iemand moet het elke week opzoeken,
+        overnemen en plaatsen. Na een paar drukke weken staat er een bericht van drie maanden oud
+        bovenaan.
+    story:
+        card:
+            label: Bericht uit een feed (voorbeeld)
+            title: Gemeente maakt stationsplein drempelvrij
+            rows:
+                - { name: Bron, value: Gemeentenieuws }
+                - { name: Trefwoord, value: drempelvrij }
+                - { name: Gevonden, value: vanochtend }
+        title: Van feed naar artikel
+        steps:
+            - title: Klaargezet als concept
+              text: >-
+                  Met titel, korte samenvatting en een link naar de bron. Geen overgenomen teksten of
+                  foto’s.
+            - title: Mail aan het bestuur
+              text: Eén mail per keer, met een eigen link bij elk artikel.
+            - title: Plaatsen of weggooien
+              text: Met één knop. Wat je weggooit, komt niet terug.
+    doesTitle: Jij bepaalt wat erdoor komt
+    does:
+        - >-
+            Per bron stel je in welke trefwoorden meetellen en welke een bericht uitsluiten. Een
+            bron die je volledig vertrouwt, kan ook alles doorlaten.
+        - De link in de mail is persoonlijk en verloopt na een tijd. Openen alleen verandert niets.
+    contains:
+        - De geplande taak die de feeds ophaalt
+        - De pagina waarop je plaatst of weggooit
+    image:
+        alt: >-
+            Instellingen van één bron in Joomla: naam, adres van de feed, filter op trefwoorden en
+            uitgesloten woorden
+        caption: Eén bron in het beheer van Joomla, met voorbeeldgegevens.
+    needs:
+        - name: Website
+          value: Joomla 5.2 of nieuwer, of Joomla 6
+          note: Workflows voor artikelen moeten uit staan.
+        - name: Server
+          value: PHP 8.3 of nieuwer, MySQL of MariaDB
+        - name: Geplande taak
+          value: De Joomla-taakplanner, liefst gestart door cron
+          note: Zonder draaiende taakplanner wordt er niets opgehaald.
+        - name: E-mail
+          value: Een werkende mailer
+          note: Voor de mail aan het bestuur.
+        - name: Rechten
+          value: Wie beoordeelt, mag artikelen in die categorie publiceren
+    install:
+        - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
+        - Maak een geplande taak van het type `Import feed items` en voeg je bronnen toe.
+        - >-
+            Kies de categorie, de auteur en wie de mail krijgt. Vul het webadres van je site in.
+
+en:
+    name: Feed Curator
+    summary: Imports news from RSS feeds. A board member publishes it with one click from an email.
+    from: item from an RSS feed
+    to: draft, ready to publish
+    works: Joomla 5.2+ and 6
+    headline: Fresh news on your site, published with one click
+    lead: >-
+        A package that turns news from RSS feeds into drafts. A board member decides from an email
+        what goes on the site.
+    problem: >-
+        There is plenty of news your members want to read, but someone has to find it, copy it and
+        publish it every week. After a few busy weeks, the top story is three months old.
+    story:
+        card:
+            label: Item from a feed (example)
+            title: Town makes station square step-free
+            rows:
+                - { name: Source, value: Town news }
+                - { name: Keyword, value: step-free }
+                - { name: Found, value: this morning }
+        title: From feed to article
+        steps:
+            - title: Saved as a draft
+              text: With a title, a short summary and a link to the source. No copied texts or photos.
+            - title: Email to the board
+              text: One email at a time, with a separate link for each article.
+            - title: Publish or discard
+              text: With one button. What you discard doesn’t come back.
+    doesTitle: You decide what gets through
+    does:
+        - >-
+            For each source you set which keywords count and which ones rule an item out. A source
+            you fully trust can let everything through.
+        - The link in the email is personal and expires after a while. Just opening it changes nothing.
+    contains:
+        - The scheduled task that fetches the feeds
+        - The page where you publish or discard
+    image:
+        alt: >-
+            Settings of one source in Joomla: name, feed address, keyword filter and excluded words
+        caption: One source in the Joomla administrator, with sample data.
+    needs:
+        - name: Website
+          value: Joomla 5.2 or newer, or Joomla 6
+          note: Workflows for articles must be off.
+        - name: Server
+          value: PHP 8.3 or newer, MySQL or MariaDB
+        - name: Scheduled task
+          value: The Joomla Task Scheduler, preferably started by cron
+          note: Nothing is fetched while the scheduler isn’t running.
+        - name: Email
+          value: A working mailer
+          note: For the email to the board.
+        - name: Permissions
+          value: Reviewers may publish articles in that category
+    install:
+        - Download `{zip}` from GitHub and upload it via System → Install → Extensions.
+        - Create a scheduled task of the type `Import feed items` and add your sources.
+        - Choose the category, the author and who gets the email. Fill in your site’s web address.

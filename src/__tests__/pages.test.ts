@@ -12,7 +12,7 @@ describe('built pages', () => {
         expect(pages.length).toBeGreaterThanOrEqual(5);
     });
 
-    describe.each(pages)('%s', (_file, html) => {
+    describe.each(pages)('%s', (file, html) => {
         it('ships no JavaScript (JSON-LD data blocks only)', () => {
             const scripts = html.match(/<script\b[^>]*>/g) ?? [];
             expect(scripts.filter((tag) => !tag.includes('application/ld+json'))).toEqual([]);
@@ -35,8 +35,9 @@ describe('built pages', () => {
             expect(external).toEqual([]);
         });
 
-        it('is Dutch, with a title, a description and exactly one h1', () => {
-            expect(html).toMatch(/<html lang="nl"/);
+        it('names its language, with a title, a description and exactly one h1', () => {
+            const lang = file.startsWith('en/') ? 'en' : 'nl';
+            expect(html).toContain(`<html lang="${lang}"`);
             expect(html).toMatch(/<title>[^<]{10,70}<\/title>/);
             expect(html).toMatch(/<meta name="description" content="[^"]{50,}"/);
             expect(html.match(/<h1\b/g)).toHaveLength(1);

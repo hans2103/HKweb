@@ -1,0 +1,71 @@
+repo: plg_media-action_sanitizefilename
+category: joomla
+licence: GPL-3.0
+notesLang: en
+related: [max-size, imagekit]
+
+nl:
+    name: Sanitize Filename
+    summary: Nette bestandsnamen bij het uploaden van media.
+    from: Foto Vakantie 2026.JPG
+    to: foto-vakantie-2026.jpg
+    works: Joomla 4, 5 en 6
+    headline: Nette bestandsnamen, ook als niemand erop let
+    lead: >-
+        Een plugin die bestandsnamen opschoont zodra iemand iets uploadt in Joomla: geen spaties, geen
+        hoofdletters en geen rare tekens.
+    problem: >-
+        Je mediamap staat vol met `Foto (3) DEF.JPG` en `logo nieuw!!.png`. Zulke namen geven lelijke
+        webadressen en soms links die niet werken.
+    does:
+        - >-
+            Spaties worden streepjes, hoofdletters kleine letters, en vreemde tekens vallen weg. Je
+            kunt ook een liggend streepje of een punt kiezen, of onderdelen uitzetten.
+        - >-
+            Letters uit andere schriften, zoals Cyrillisch, blijven staan. Wil je alleen gewone
+            letters, dan zet de plugin ze om.
+    needs:
+        - name: Website
+          value: Joomla 4, 5 of 6
+        - name: Server
+          value: PHP 8.1 of nieuwer
+        - name: Optioneel
+          value: De PHP-extensie intl
+          note: Voor het omzetten van andere schriften naar gewone letters.
+    install:
+        - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
+        - Zet `Media Action - Sanitize Filename` aan bij Systeem → Plugins.
+        - Upload een bestand. Wat er al stond, houdt zijn oude naam.
+
+en:
+    name: Sanitize Filename
+    summary: Clean filenames when you upload media.
+    from: Holiday Photo 2026.JPG
+    to: holiday-photo-2026.jpg
+    works: Joomla 4, 5 and 6
+    headline: Clean filenames, even when nobody pays attention
+    lead: >-
+        A plugin that cleans up filenames as soon as someone uploads something in Joomla: no spaces, no
+        capitals and no odd characters.
+    problem: >-
+        Your media folder is full of `Photo (3) FINAL.JPG` and `logo new!!.png`. Names like that make
+        ugly web addresses and sometimes links that don’t work.
+    does:
+        - >-
+            Spaces become hyphens, capitals become lowercase and special characters disappear. You can
+            also choose an underscore or a dot, or switch parts off.
+        - >-
+            Letters of other scripts, such as Cyrillic, are kept. If you only want plain letters, the
+            plugin converts them.
+    needs:
+        - name: Website
+          value: Joomla 4, 5 or 6
+        - name: Server
+          value: PHP 8.1 or newer
+        - name: Optional
+          value: The PHP extension intl
+          note: For converting other scripts to plain letters.
+    install:
+        - Download `{zip}` from GitHub and upload it via System → Install → Extensions.
+        - Enable `Media Action - Sanitize Filename` under System → Plugins.
+        - Upload a file. Files that were already there keep their old name.

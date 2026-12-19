@@ -10,11 +10,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm test`: `pretest` builds, then Vitest checks the built `dist/`; `npm run test:watch` / `test:coverage`
 - `npm run lint`: ESLint flat config with `--fix`
 - `npm run format`: Prettier (with `prettier-plugin-astro`)
+- `npm run releases`: save the releases of the open-source projects in `src/data/releases.json` (fallback for the build)
 - `npm run images`: regenerate image variants (`scripts/generate-images.mjs`, sharp)
 
 Node **24.x** (`engines.node`, `.nvmrc`) with npm 11; run `nvm use` first. `eslint-plugin-astro` needs Node ≥ 24.16, so keep the local 24 current (`nvm install 24`). Husky 9 (`.husky/pre-commit` runs `lint-staged`: `eslint --fix` on staged JS/TS/Astro; `.husky/commit-msg` runs commitlint). `package.json` is `"type": "module"`, so config files are ESM.
 
-CI: `.github/workflows/ci.yml` (job `build`) runs install, lint, build, `npx vitest run`, then Lighthouse CI (`@lhci/cli autorun`, config in `lighthouserc.json`: the home page, both case pages and the legal page must score 100 in all four categories; 3 runs per page and the best counts, because a single run on a cold, shared CI runner can dip to ~90 on performance) on PRs and pushes to `main`. Vercel builds a preview per PR and deploys `main` to production; Vercel runs `npm run build` but not the tests. Lighthouse on a Vercel preview URL scores SEO ~69: previews send `X-Robots-Tag: noindex`, production doesn't.
+CI: `.github/workflows/ci.yml` (job `build`) runs install, lint, build, `npx vitest run`, then Lighthouse CI (`@lhci/cli autorun`, config in `lighthouserc.json`: the home page, both case pages, the legal page and three open-source pages must score 100 in all four categories; 3 runs per page and the best counts, because a single run on a cold, shared CI runner can dip to ~90 on performance) on PRs and pushes to `main`. Vercel builds a preview per PR and deploys `main` to production; Vercel runs `npm run build` but not the tests. Lighthouse on a Vercel preview URL scores SEO ~69: previews send `X-Robots-Tag: noindex`, production doesn't.
 
 The default branch is `main` (renamed from `master` in October 2026; GitHub redirects old links). It is protected by a repository ruleset on `~DEFAULT_BRANCH`: changes go through a PR (no approvals required), the `build` check must pass, force-push and branch deletion are blocked. Work on a branch and open a PR.
 
@@ -24,15 +25,18 @@ Dependabot (`.github/dependabot.yml`) opens weekly npm PRs + monthly Actions bum
 
 ## Architecture
 
-Personal site of Hans Kuijpers (hkweb.nl): **Astro 7 (static output) + plain CSS + TypeScript (strict)**. Site language is Dutch (`<html lang="nl">`). The design is "richting C" from the HKweb homepage redesign canvas, made warmer in November 2026: a slightly warm off-white (`#faf8f5`) and graphite with the logo blue (`#3b6fce`) as brand colour. Since December 2026 the homepage opens with the portrait photo as a full-width hero, with bold headings, the deep blue of the shirt for the questions band and the logo blue for the figures and contact band.
+Personal site of Hans Kuijpers (hkweb.nl): **Astro 7 (static output) + plain CSS + TypeScript (strict)**. Site language is Dutch (`<html lang="nl">`); only the open-source pages also exist in English, under `/en/open-source`. The design is "richting C" from the HKweb homepage redesign canvas, made warmer in November 2026: a slightly warm off-white (`#faf8f5`) and graphite with the logo blue (`#3b6fce`) as brand colour. Since December 2026 the homepage opens with the portrait photo as a full-width hero, with bold headings, the deep blue of the shirt for the questions band and the logo blue for the figures and contact band.
 
-- `src/pages/`: `index.astro` (homepage), `werk/[id].astro` (case pages), `algemene-voorwaarden.astro`, `privacy-backups.astro`, `404.astro`, and endpoints `sitemap.xml.ts`, `robots.txt.ts`, `llms.txt.ts`.
+- `src/pages/`: `index.astro` (homepage), `werk/[id].astro` (case pages), `algemene-voorwaarden.astro`, `privacy-backups.astro`, `404.astro`, `open-source.astro` + `open-source/[id].astro` (and the same under `en/`), and endpoints `sitemap.xml.ts`, `robots.txt.ts`, `llms.txt.ts`.
 - `src/layouts/Base.astro`: `<head>` (meta, Open Graph, JSON-LD), skip link, `Header`, `<main id="main">`, `Footer`.
 - `src/components/`: `Header`, `Footer`, `WerkCard`, `Picture` (AVIF/WebP/JPEG `<picture>` for the static variants).
 - `src/content/werk/*.md`: one file per project, schema in `src/content.config.ts`. `case: true` creates `/werk/<id>` from the Markdown body; `featured: true` is the large card on the homepage.
+- `src/content/projecten/*.yaml`: one file per open-source project, texts in `nl` and `en` (the schema requires both). Feeds the open-source pages, the homepage, JSON-LD, sitemap and `llms.txt`. Only public repositories, and screenshots with sample data only (`images/projecten/*.png`). Run `npm run releases` after adding one.
 - `src/content/legal/*.html`: the legal texts, rendered with `set:html` (copied verbatim from the old Next.js build).
-- `src/data/site.ts`: site-wide data (URL, e-mail, address, social profiles, skills, other clients, own Joomla extensions, talks, fixed pages).
+- `src/data/site.ts`: site-wide data (URL, e-mail, address, social profiles, skills, other clients, talks, fixed pages).
 - `src/lib/`: `pages.ts` (all indexable pages, feeds sitemap and llms.txt), `url.ts` (`pagePath`: public path without `.html`/`index`), `images.ts`, `html.ts`.
+
+Open source: `ProjectOverview.astro` and `ProjectPage.astro` render both languages; fixed texts are in `src/data/open-source.ts`. `src/lib/projecten.ts` joins the collection with the releases, newest first. `src/lib/releases.ts` asks the GitHub API during the build (optional `GITHUB_TOKEN`) and falls back per repository to `src/data/releases.json`, so a build never fails on GitHub. `src/lib/changelog.ts` filters release notes: only new features and fixes, no issue numbers, and no line that names another repository or internal tooling. `.github/workflows/nightly.yml` starts a Vercel build every night through the secret `VERCEL_DEPLOY_HOOK`; without it the job does nothing. The environment variable `SPONSOR_URL` (Vercel) shows one line asking for support on the open-source pages; leave it unset while there is no sponsor page. The filter on the overview is radio buttons + `:has()`.
 
 URLs: `build.format: 'file'` writes `werk/x.html`; `vercel.json` (`cleanUrls`, `trailingSlash: false`) serves it at `/werk/x`, matching the old Next.js URLs.
 
@@ -68,7 +72,7 @@ No framework islands, no `<script>` (except JSON-LD data blocks with `is:inline`
 ### SEO and AI
 
 - `Base.astro` props: `title`, `description`, `noindex`, `ogType`, `jsonLd`. Canonical and `og:url` come from `SITE_URL` + `pagePath()`; `noindex` pages get no canonical.
-- JSON-LD: homepage `@graph` (`ProfilePage` → `Person` with `workExample` per project and per own Joomla extension (`SoftwareSourceCode`), `WebSite`, `ProfessionalService`); case pages a `WebPage` with breadcrumb and the project as `about`.
+- JSON-LD: homepage `@graph` (`ProfilePage` → `Person` with `workExample` per project and per open-source project (`SoftwareSourceCode`), `WebSite`, `ProfessionalService`); case pages a `WebPage` with breadcrumb and the project as `about`.
 - `sitemap.xml` emits only `<loc>` for every indexable page. `robots.txt` lists AI search (`AI_SEARCH_BOTS`) and AI training (`AI_TRAINING_BOTS`) crawlers, all allowed; to opt out of training give `AI_TRAINING_BOTS` their own `Disallow: /` group. `llms.txt` is generated from the same data as the pages. A new non-collection page must be added to `PAGES` in `src/data/site.ts`; `src/__tests__/discovery.test.ts` fails otherwise.
 - Contact is by e-mail only: no phone number on the site or in JSON-LD (Hans prefers e-mail). The street address is only in JSON-LD.
 - `public/.well-known/security.txt` has an `Expires` date (2028-10-01): bump it yearly.
@@ -83,7 +87,7 @@ No framework islands, no `<script>` (except JSON-LD data blocks with `is:inline`
 
 ## Tests
 
-Vitest, in `src/**/*.test.ts`. `src/__tests__/` reads the built `dist/` (`dist.ts` helpers): `pages.test.ts` (zero JS, CSP, lang/title/description/h1, image dimensions, skip link, heading order, canonical, JSON-LD), `discovery.test.ts` (sitemap, robots, llms.txt), `contrast.test.ts` (tokens). `src/lib/url.test.ts` is a unit test.
+Vitest, in `src/**/*.test.ts`. `src/__tests__/` reads the built `dist/` (`dist.ts` helpers): `pages.test.ts` (zero JS, CSP, lang/title/description/h1, image dimensions, skip link, heading order, canonical, JSON-LD), `discovery.test.ts` (sitemap, robots, llms.txt), `open-source.test.ts` (both languages per project, hreflang, unofficial notices, no internal references), `contrast.test.ts` (tokens). `src/lib/*.test.ts` are unit tests.
 
 ## Conventions
 

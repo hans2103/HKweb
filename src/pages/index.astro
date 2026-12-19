@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content';
 import Picture from '../components/Picture.astro';
 import WerkCard from '../components/WerkCard.astro';
 import {
-    EXTENSIONS,
     KNOWN_CLIENTS,
     OG_IMAGE,
     OTHER_CLIENTS,
@@ -20,7 +19,9 @@ import {
 } from '../data/site';
 import Base from '../layouts/Base.astro';
 import { PORTRAIT, WERK_WIDTHS, werkImage } from '../lib/images';
+import { getProjects, projectPath } from '../lib/projecten';
 
+const projects = await getProjects();
 const werk = (await getCollection('werk')).sort((a, b) => a.data.order - b.data.order);
 const featured = werk.find((entry) => entry.data.featured);
 const others = werk.filter((entry) => entry !== featured);
@@ -101,13 +102,13 @@ const jsonLd = {
                         subjectOf: { '@type': 'WebPage', url: `${SITE_URL}/werk/${id}` }
                     })
                 })),
-                ...EXTENSIONS.map(({ name, repo, summary }) => ({
+                ...projects.map(({ id, data, url }) => ({
                     '@type': 'SoftwareSourceCode',
-                    name: `${name} (Joomla-extensie)`,
-                    codeRepository: repo,
-                    description: summary,
-                    programmingLanguage: 'PHP',
-                    runtimePlatform: 'Joomla'
+                    '@id': `${SITE_URL}${projectPath('nl', id)}#software`,
+                    name: data.nl.name,
+                    url: SITE_URL + projectPath('nl', id),
+                    codeRepository: url,
+                    description: data.nl.summary
                 }))
             ]
         },
@@ -364,17 +365,22 @@ const jsonLd = {
         aria-labelledby="extensies-titel">
         <div class="container split">
             <div class="flow">
-                <h2 id="extensies-titel">Eigen Joomla‑extensies</h2>
+                <h2 id="extensies-titel">Open source</h2>
                 <p class="muted">
-                    Wat ik voor klanten nodig heb en vaker kan gebruiken, maak ik als plugin. Gratis
-                    en open source op GitHub, bijgehouden voor Joomla 5 en 6.
+                    Wat ik voor klanten nodig heb en vaker kan gebruiken, geef ik weg: extensies
+                    voor Joomla, modules voor Magento en gereedschap voor AI.
+                </p>
+                <p>
+                    <a class="text-link" href={projectPath('nl')}>
+                        Bekijk alle {projects.length} projecten
+                    </a>
                 </p>
             </div>
             <ul class="talks talks--stacked">
-                {EXTENSIONS.map(({ name, repo, summary }) => (
+                {projects.slice(0, 6).map(({ id, data }) => (
                     <li>
-                        <a href={repo}>{name}</a>
-                        <span>{summary}</span>
+                        <a href={projectPath('nl', id)}>{data.nl.name}</a>
+                        <span>{data.nl.summary}</span>
                     </li>
                 ))}
             </ul>

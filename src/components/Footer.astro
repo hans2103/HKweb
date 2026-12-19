@@ -1,5 +1,15 @@
 ---
 import { FOUNDED, PERSON_NAME, SITE_NAME, SOCIAL_PROFILES } from '../data/site';
+import type { Lang } from '../lib/projecten';
+
+interface Props {
+    lang: Lang;
+}
+
+const t = {
+    nl: { terms: 'Algemene voorwaarden', profiles: 'Profielen' },
+    en: { terms: 'Terms and conditions (in Dutch)', profiles: 'Profiles' }
+}[Astro.props.lang];
 
 // End year is the build year, i.e. when the site was last published.
 const year = new Date().getFullYear();
@@ -11,10 +21,12 @@ const year = new Date().getFullYear();
     </p>
     <ul>
         <li>
-            <a href="/algemene-voorwaarden">Algemene voorwaarden</a>
+            <a href="/algemene-voorwaarden" hreflang="nl">
+                {t.terms}
+            </a>
         </li>
     </ul>
-    <ul aria-label="Profielen">
+    <ul aria-label={t.profiles}>
         {SOCIAL_PROFILES.map(({ label, url }) => (
             <li>
                 <a href={url}>{label}</a>

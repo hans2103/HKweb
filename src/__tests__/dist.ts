@@ -17,7 +17,7 @@ const walk = (dir: string): string[] =>
 /** Every generated HTML page, as [path relative to dist, contents]. */
 export const htmlPages = (): [string, string][] =>
     walk(DIST)
-        .filter((file) => file.endsWith('.html') && !file.includes('google'))
+        .filter((file) => file.endsWith('.html') && !/\/google[\da-f]+\.html$/.test(file))
         .map((file) => [relative(DIST, file), readFileSync(file, 'utf8')]);
 
 export const readDist = (path: string) => readFileSync(join(DIST, path), 'utf8');

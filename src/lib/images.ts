@@ -17,3 +17,7 @@ export const SCREENS = {
 
 export const werkImage = (name: string) => `/images/werk/${name}`;
 export const screenImage = (name: string) => `/images/werk/screens/${name}`;
+
+// Screenshots of open-source projects: one size, see scripts/generate-images.mjs.
+export const projectImage = (name: string, ext: 'avif' | 'webp' | 'png') =>
+    `/images/projecten/${name}.${ext}`;

@@ -1,0 +1,77 @@
+repo: plg_content_youtube
+category: joomla
+licence: GPL-2.0
+notesLang: en
+related: [flickr-album, google-tag-manager]
+
+nl:
+    name: YouTube
+    summary: YouTube-video’s die pas laden als je erop klikt. Zonder JavaScript.
+    from: '{youtube https://youtu.be/…}'
+    to: video die wacht op een klik
+    works: Joomla 5 en 6
+    headline: YouTube-video’s die je pagina niet vertragen
+    lead: >-
+        Een plugin die een korte code in je artikel vervangt door een afbeelding met een afspeelknop.
+        De video zelf laadt pas na een klik.
+    problem: >-
+        Eén video op een pagina haalt meteen scripts van YouTube binnen, ook bij bezoekers die hem
+        nooit afspelen. De pagina wordt trager en YouTube weet wie er langskwam.
+    does:
+        - >-
+            Tot de klik ziet je bezoeker alleen de afbeelding van de video. Daarna start de video
+            meteen, via `youtube-nocookie.com`. Daar is geen JavaScript op je site voor nodig.
+        - >-
+            De tekst tussen aanhalingstekens wordt het bijschrift en de naam van de afspeelknop, zodat
+            ook een schermlezer zegt welke video het is.
+    needs:
+        - name: Website
+          value: Joomla 5 of 6
+        - name: Server
+          value: PHP 8.0 of nieuwer
+        - name: Optioneel
+          value: Een regel in je Content Security Policy
+          note: >-
+              Alleen als je site er een heeft: sta afbeeldingen van `img.youtube.com` en frames van
+              `www.youtube-nocookie.com` toe.
+    install:
+        - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
+        - Zet de plugin aan bij Systeem → Plugins.
+        - text: Zet de code in je artikel.
+          code: '{youtube https://youtu.be/CnvmK6OMJV0 "Kerstconcert 2020"}'
+
+en:
+    name: YouTube
+    summary: YouTube videos that load only after a click. Without JavaScript.
+    from: '{youtube https://youtu.be/…}'
+    to: a video that waits for a click
+    works: Joomla 5 and 6
+    headline: YouTube videos that don’t slow down your page
+    lead: >-
+        A plugin that replaces a short tag in your article with an image and a play button. The video
+        itself loads only after a click.
+    problem: >-
+        One video on a page pulls in scripts from YouTube right away, even for visitors who never
+        play it. The page gets slower and YouTube knows who came by.
+    does:
+        - >-
+            Until the click, your visitor only sees the video’s thumbnail. After that the video
+            starts right away, through `youtube-nocookie.com`. Your site needs no JavaScript for it.
+        - >-
+            The quoted text becomes the caption and the name of the play button, so a screen reader
+            also says which video it is.
+    needs:
+        - name: Website
+          value: Joomla 5 or 6
+        - name: Server
+          value: PHP 8.0 or newer
+        - name: Optional
+          value: A line in your Content Security Policy
+          note: >-
+              Only if your site has one: allow images from `img.youtube.com` and frames from
+              `www.youtube-nocookie.com`.
+    install:
+        - Download `{zip}` from GitHub and upload it via System → Install → Extensions.
+        - Enable the plugin under System → Plugins.
+        - text: Put the tag in your article.
+          code: '{youtube https://youtu.be/CnvmK6OMJV0 "Christmas concert 2020"}'

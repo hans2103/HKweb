@@ -94,6 +94,16 @@
         }
     }
 
+    code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+    }
+
+    pre code {
+        font-size: inherit;
+    }
+
     :focus-visible {
         outline: 3px solid var(--color-accent);
         outline-offset: 3px;

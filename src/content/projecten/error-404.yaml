@@ -1,0 +1,76 @@
+repo: plg_system_error404
+category: joomla
+licence: GPL-3.0
+notesLang: en
+related: [linkrot]
+
+nl:
+    name: Error 404
+    summary: Een eigen 404-pagina per taal, die niet per ongeluk weg kan.
+    from: /pagina-die-weg-is
+    to: jouw 404-pagina, in de juiste taal
+    works: Joomla 6
+    headline: Een 404-pagina die bezoekers verder helpt, in elke taal
+    lead: >-
+        Een plugin waarmee je een gewoon Joomla-artikel als 404-pagina gebruikt, met je eigen menu en
+        vormgeving. Per taal kan dat een ander artikel zijn.
+    problem: >-
+        Wie op een oude link klikt, krijgt een kale foutmelding van Joomla, vaak in het Engels. En het
+        artikel dat je ervoor maakte, gooit iemand een jaar later weg omdat het nergens in het menu
+        staat.
+    does:
+        - >-
+            De pagina staat in je eigen template, met menu en voettekst. Het webadres blijft zoals het
+            was en zoekmachines krijgen gewoon de code 404.
+        - >-
+            Artikelen en menu-items die als 404-pagina dienen, zijn beschermd: weggooien of
+            depubliceren kan niet zolang ze in gebruik zijn.
+    needs:
+        - name: Website
+          value: Joomla 6
+        - name: Server
+          value: PHP 8.3 of nieuwer
+        - name: Template
+          value: Twee kleine aanpassingen in je template
+          note: Een bestand `error.php` en een paar regels rond de inhoud. De voorbeelden staan op GitHub.
+    install:
+        - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
+        - Zet de plugin aan en kies per taal het menu-item van je 404-pagina.
+        - >-
+            Pas je template aan met de twee voorbeelden uit de README. Open daarna een adres dat niet
+            bestaat om te kijken of het werkt.
+
+en:
+    name: Error 404
+    summary: Your own 404 page per language that can’t be deleted by accident.
+    from: /page-that-is-gone
+    to: your 404 page, in the right language
+    works: Joomla 6
+    headline: A 404 page that helps visitors on, in every language
+    lead: >-
+        A plugin that lets you use a normal Joomla article as your 404 page, with your own menu and
+        design. Each language can have its own article.
+    problem: >-
+        Someone clicks an old link and gets a bare Joomla error. And the article you made for it gets
+        deleted a year later, because it isn’t in any menu.
+    does:
+        - >-
+            The page is shown in your own template, with menu and footer. The web address stays the
+            same and search engines still get the 404 status.
+        - >-
+            Articles and menu items that serve as a 404 page are protected: nobody can delete or
+            unpublish them while they are in use.
+    needs:
+        - name: Website
+          value: Joomla 6
+        - name: Server
+          value: PHP 8.3 or newer
+        - name: Template
+          value: Two small changes in your template
+          note: An `error.php` file and a few lines around the content. The examples are on GitHub.
+    install:
+        - Download `{zip}` from GitHub and upload it via System → Install → Extensions.
+        - Enable the plugin and choose the menu item of your 404 page for each language.
+        - >-
+            Change your template with the two examples from the README. Then open an address that
+            doesn’t exist to see if it works.

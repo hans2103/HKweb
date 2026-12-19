@@ -1084,6 +1084,11 @@
         }
     }
 
+    .support {
+        margin-block-start: var(--space-m);
+        color: var(--color-text-muted);
+    }
+
     /* Open source: the page of a project */
     .project-header {
         padding-block: var(--space-m) var(--space-xl);

@@ -32,6 +32,11 @@ export const SOCIAL_PROFILES = [
     { label: 'Behance', url: 'https://www.behance.net/hans2103' }
 ];
 
+// Where visitors can support the open-source work, for example
+// https://github.com/sponsors/hans2103. Set it as an environment variable in Vercel
+// once that page exists; until then the site doesn't ask.
+export const SPONSOR_URL = process.env.SPONSOR_URL;
+
 export const SKILLS = [
     'Joomla',
     'Magento',

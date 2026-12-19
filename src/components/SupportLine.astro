@@ -1,0 +1,18 @@
+---
+// One modest line asking for support. Shown only when SPONSOR_URL is set.
+import { OPEN_SOURCE } from '../data/open-source';
+import { SPONSOR_URL } from '../data/site';
+import type { Lang } from '../lib/projecten';
+
+interface Props {
+    lang: Lang;
+}
+
+const t = OPEN_SOURCE[Astro.props.lang].support;
+---
+
+{SPONSOR_URL && (
+    <p class="support">
+        {t.before} <a href={SPONSOR_URL}>{t.link}</a>. {t.after}
+    </p>
+)}

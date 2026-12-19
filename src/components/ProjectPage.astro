@@ -7,6 +7,7 @@ import { inlineCode } from '../lib/html';
 import { projectImage } from '../lib/images';
 import { formatDate, getProjects, type Lang, type Project, projectPath } from '../lib/projecten';
 import HelpBand from './HelpBand.astro';
+import SupportLine from './SupportLine.astro';
 
 interface Props {
     lang: Lang;
@@ -319,6 +320,7 @@ const jsonLd = {
             ) : (
                 <p class="muted">{t.noVersions}</p>
             )}
+            <SupportLine lang={lang} />
         </div>
     </section>
 

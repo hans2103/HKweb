@@ -23,6 +23,8 @@ downloaden en Hans mailen als er hulp nodig is.
   De rest van de site blijft Nederlands.
 - Hoofdmenu: "Open source" vervangt "Vragen". Het blok met vragen blijft op de homepage.
   Op een telefoon staat de taalwissel naast het logo, zodat het menu op één regel past.
+- Eén bescheiden regel om het werk te steunen, onder "Wat is er nieuw" en onder het overzicht. Alleen
+  zichtbaar als `SPONSOR_URL` is ingesteld.
 - Het extensieblok op de homepage linkt naar het overzicht.
 
 ## Niet

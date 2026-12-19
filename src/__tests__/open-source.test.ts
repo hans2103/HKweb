@@ -57,6 +57,15 @@ describe.each(ids)('%s', (id) => {
     });
 });
 
+describe('support', () => {
+    it('is asked for once per open-source page, and only with a link that is set', () => {
+        for (const [file, html] of htmlPages()) {
+            const expected = process.env.SPONSOR_URL && file.includes('open-source') ? 1 : 0;
+            expect(html.split('class="support"').length - 1, file).toBe(expected);
+        }
+    });
+});
+
 describe('unofficial projects', () => {
     it.each([
         ['magento-malware-scan', 'geen product van adobe', 'not a product of adobe'],

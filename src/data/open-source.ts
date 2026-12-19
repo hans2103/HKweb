@@ -41,6 +41,11 @@ const nl = {
     allVersions: 'Alle versies op GitHub',
     noVersions: 'Er is nog geen release. De code op GitHub is de laatste versie.',
     related: 'Past hierbij',
+    support: {
+        before: 'Heb je er iets aan? Je kunt mijn werk steunen',
+        link: 'via GitHub Sponsors',
+        after: 'Het hoeft niet: alles blijft gratis.'
+    },
     help: 'Hulp nodig bij installeren of aanpassen?',
     helpText: 'De code is gratis. Wil je dat ik het inricht of iets bijbouw, mail dan even.'
 };
@@ -85,6 +90,11 @@ const en: typeof nl = {
     allVersions: 'All versions on GitHub',
     noVersions: 'There is no release yet. The code on GitHub is the latest version.',
     related: 'Goes well with',
+    support: {
+        before: 'Is this useful to you? You can support my work',
+        link: 'through GitHub Sponsors',
+        after: 'You don’t have to: everything stays free.'
+    },
     help: 'Need help installing or changing it?',
     helpText:
         'The code is free. If you want me to set it up or build something extra, send me an email.'

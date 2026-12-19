@@ -71,6 +71,16 @@
         --radius: 0.75rem;
         --radius-s: 0.25rem;
         --tap: 2.75rem;
+
+        /* Underlines: thin and close at rest, thicker and lower on hover. */
+        --underline: 0.06em;
+        --underline-offset: 0.18em;
+        --underline-hover: 0.11em;
+        --underline-offset-hover: 0.28em;
+
+        /* Motion */
+        --duration: 0.2s;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
     }
 
     @supports (width: calc(1px * progress(100vw, 360px, 1440px))) {

@@ -86,11 +86,27 @@
 
     a {
         color: var(--color-accent);
-        text-decoration-thickness: from-font;
-        text-underline-offset: 0.18em;
+        /* Not `from-font`: only lengths can be animated. */
+        text-decoration-thickness: var(--underline);
+        text-underline-offset: var(--underline-offset);
+        transition-property: color, background-color, text-decoration-color;
+        transition-duration: var(--duration);
+        transition-timing-function: var(--ease);
 
         &:hover {
             color: var(--color-accent-hover);
+        }
+
+        &:hover,
+        &:focus-visible {
+            text-decoration-thickness: var(--underline-hover);
+            text-underline-offset: var(--underline-offset-hover);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition-property:
+                color, background-color, text-decoration-color, text-decoration-thickness,
+                text-underline-offset, translate;
         }
     }
 

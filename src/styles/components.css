@@ -100,11 +100,12 @@
             min-block-size: var(--tap);
             padding-inline: 0.75rem;
             color: var(--color-text);
-            text-decoration: none;
+            text-decoration-color: transparent;
 
             &:hover,
+            &:focus-visible,
             &[aria-current] {
-                text-decoration: underline;
+                text-decoration-color: currentcolor;
             }
         }
     }
@@ -168,6 +169,12 @@
         &:hover {
             color: var(--color-button-text);
             background: color-mix(in oklch, var(--color-button) 85%, var(--color-bg));
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            &:active {
+                translate: 0 1px;
+            }
         }
     }
 
@@ -556,7 +563,7 @@
             background: var(--color-surface);
             outline: 1px solid var(--color-rule-subtle);
             border-radius: var(--radius);
-            transition: translate 0.2s ease;
+            transition: translate var(--duration) var(--ease);
         }
 
         .card__title {
@@ -565,7 +572,12 @@
 
         .card__title a {
             color: inherit;
-            text-decoration: none;
+            text-decoration-color: transparent;
+
+            &:hover,
+            &:focus-visible {
+                text-decoration-color: currentcolor;
+            }
 
             &::after {
                 content: '';
@@ -581,10 +593,6 @@
         p {
             font-size: var(--step--1);
             color: var(--color-text-muted);
-        }
-
-        &:has(a:hover) .card__title {
-            text-decoration: underline;
         }
 
         &:has(a:focus-visible) {
@@ -943,6 +951,9 @@
             border: 1px solid var(--color-text-subtle);
             border-radius: var(--radius-s);
             cursor: pointer;
+            transition-property: color, background-color, border-color;
+            transition-duration: var(--duration);
+            transition-timing-function: var(--ease);
 
             &:hover {
                 border-color: var(--color-accent);
@@ -1012,6 +1023,11 @@
             min-block-size: var(--tap);
             color: inherit;
             text-decoration-color: var(--color-rule);
+
+            &:hover,
+            &:focus-visible {
+                text-decoration-color: currentcolor;
+            }
         }
 
         p {
@@ -1409,6 +1425,32 @@
             display: inline-flex;
             align-items: center;
             min-block-size: var(--tap);
+        }
+    }
+
+    /*
+     * Blocks below the fold rise into place while they scroll into view. Only
+     * `translate`: it runs on the compositor and causes no layout shift. No
+     * opacity: half-faded text fails the contrast check. Without support the
+     * blocks simply stand still.
+     */
+    @media screen and (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) and (animation-range: entry) {
+            .featured,
+            .card,
+            .question,
+            .service,
+            .story__steps li {
+                animation: rise auto ease-out backwards;
+                animation-timeline: view();
+                animation-range: entry 0% cover 30%;
+            }
+        }
+    }
+
+    @keyframes rise {
+        from {
+            translate: 0 2rem;
         }
     }
 }

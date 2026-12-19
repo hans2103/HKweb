@@ -1,14 +1,42 @@
 ---
 import Logo from '../assets/logo-hkweb.svg';
+import { type Lang, projectPath } from '../lib/projecten';
 import { pagePath } from '../lib/url';
 
-// Section links point at the homepage; on the homepage itself they stay in-page.
-const home = pagePath(Astro.url) === '/' ? '' : '/';
+interface Props {
+    lang: Lang;
+    /** Paths of this page in both languages, when it has a translation. */
+    alternates?: Record<Lang, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const t = {
+    nl: {
+        menu: 'Hoofdmenu',
+        about: 'Over Hans',
+        work: 'Werk',
+        services: 'Diensten',
+        other: { lang: 'en', label: 'English' }
+    },
+    en: {
+        menu: 'Main menu',
+        about: 'About Hans',
+        work: 'Work',
+        services: 'Services',
+        other: { lang: 'nl', label: 'Nederlands' }
+    }
+} as const;
+const { menu, about, work, services, other } = t[lang];
+
+// Section links point at the homepage, which is in Dutch; on the homepage itself
+// they stay in-page.
+const path = pagePath(Astro.url);
+const home = path === '/' ? '' : '/';
 const links = [
-    { href: `${home}#over`, label: 'Over Hans' },
-    { href: `${home}#werk`, label: 'Werk' },
-    { href: `${home}#vragen`, label: 'Vragen' },
-    { href: `${home}#diensten`, label: 'Diensten' },
+    { href: `${home}#over`, label: about },
+    { href: `${home}#werk`, label: work },
+    { href: projectPath(lang), label: 'Open source' },
+    { href: `${home}#diensten`, label: services },
     { href: `${home}#contact`, label: 'Contact' }
 ];
 ---
@@ -23,11 +51,26 @@ const links = [
             <span class="site-logo__tagline">happy frontend developer</span>
         </span>
     </a>
-    <nav class="site-nav" aria-label="Hoofdmenu">
+    {alternates && (
+        <a class="site-lang" href={alternates[other.lang]} lang={other.lang} hreflang={other.lang}>
+            {other.label}
+        </a>
+    )}
+    <nav class="site-nav" aria-label={menu}>
         <ul>
             {links.map(({ href, label }) => (
                 <li>
-                    <a href={href}>{label}</a>
+                    <a
+                        href={href}
+                        aria-current={
+                            href === path
+                                ? 'page'
+                                : path.startsWith(`${href}/`)
+                                  ? 'true'
+                                  : undefined
+                        }>
+                        {label}
+                    </a>
                 </li>
             ))}
         </ul>

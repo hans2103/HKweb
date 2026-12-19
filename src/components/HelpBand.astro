@@ -1,0 +1,23 @@
+---
+import { OPEN_SOURCE } from '../data/open-source';
+import { SITE_EMAIL } from '../data/site';
+import type { Lang } from '../lib/projecten';
+
+interface Props {
+    lang: Lang;
+}
+
+const t = OPEN_SOURCE[Astro.props.lang];
+---
+
+<section class="section section--brand" aria-labelledby="hulp-titel">
+    <div class="help container">
+        <div>
+            <h2 id="hulp-titel">{t.help}</h2>
+            <p>{t.helpText}</p>
+        </div>
+        <a class="button button--light" href={`mailto:${SITE_EMAIL}`}>
+            {SITE_EMAIL}
+        </a>
+    </div>
+</section>

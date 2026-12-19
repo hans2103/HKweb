@@ -1,0 +1,107 @@
+repo: linkrot
+category: tools
+licence: MIT
+notesLang: en
+related: [error-404]
+
+nl:
+    name: linkrot
+    summary: Zoekt dode links op een website, vanaf de opdrachtregel of volgens een schema.
+    from: linkrot https://example.com
+    to: 3 dode links, met vindplaats
+    works: macOS en Linux
+    headline: Vind dode links voordat je bezoekers dat doen
+    lead: >-
+        Een programma dat alle pagina’s van een website langsgaat en elke kapotte link één keer meldt,
+        met de pagina’s waarop die staat.
+    problem: >-
+        Links gaan stuk zonder dat iemand het merkt: een pagina verhuist, een andere site verdwijnt. Je
+        hoort het pas als een bezoeker mailt.
+    example:
+        before:
+            label: Wat je typt
+            code: linkrot https://example.com
+        after:
+            label: Wat je terugkrijgt
+            code: |
+                ✖ 404  https://example.com/contact-us
+                    on /
+                    on /about
+                    on /blog/
+                    … and 1 more page
+                ✖ 404  https://example.com/team.pdf
+                    on /about
+    does:
+        - >-
+            Het controleert links, afbeeldingen, scripts en stylesheets, en slaat bekende valse meldingen
+            over. Het eigenlijke controleren doet lychee, een ander open-sourceprogramma.
+        - >-
+            Laat je het elke week draaien, dan krijg je een melding op GitHub of Forgejo, of een mail.
+            Alleen als er iets stuk is, en nog één keer als alles weer werkt.
+    needs:
+        - name: Computer of server
+          value: macOS of Linux
+        - name: Extra programma
+          value: lychee
+          note: Homebrew en het installatiescript zetten het er meteen bij.
+        - name: Optioneel
+          value: GitHub Actions, Forgejo Actions of cron
+          note: Om het volgens een schema te laten draaien.
+    install:
+        - text: Met Homebrew, op macOS of Linux.
+          code: brew install hans2103/tap/linkrot
+        - text: Op een server zonder Homebrew. Het script zet linkrot en lychee in je thuismap.
+          code: curl -fsSL https://raw.githubusercontent.com/hans2103/linkrot/main/install.sh | sh
+        - text: Controleer je site.
+          code: linkrot https://example.com
+
+en:
+    name: linkrot
+    summary: Finds dead links on a website, from the command line or on a schedule.
+    from: linkrot https://example.com
+    to: 3 dead links, and where they are
+    works: macOS and Linux
+    headline: Find dead links before your visitors do
+    lead: >-
+        A program that goes through all pages of a website and reports every broken link once, with the
+        pages it appears on.
+    problem: >-
+        Links break without anyone noticing: a page moves, another site disappears. You only hear about
+        it when a visitor sends an email.
+    example:
+        before:
+            label: What you type
+            code: linkrot https://example.com
+        after:
+            label: What you get back
+            code: |
+                ✖ 404  https://example.com/contact-us
+                    on /
+                    on /about
+                    on /blog/
+                    … and 1 more page
+                ✖ 404  https://example.com/team.pdf
+                    on /about
+    does:
+        - >-
+            It checks links, images, scripts and stylesheets, and skips well-known false alarms. The
+            checking itself is done by lychee, another open-source program.
+        - >-
+            Run it every week and you get an issue on GitHub or Forgejo, or an email. Only when something
+            is broken, and once more when everything works again.
+    needs:
+        - name: Computer or server
+          value: macOS or Linux
+        - name: Extra program
+          value: lychee
+          note: Homebrew and the install script add it for you.
+        - name: Optional
+          value: GitHub Actions, Forgejo Actions or cron
+          note: To run it on a schedule.
+    install:
+        - text: With Homebrew, on macOS or Linux.
+          code: brew install hans2103/tap/linkrot
+        - text: On a server without Homebrew. The script puts linkrot and lychee in your home folder.
+          code: curl -fsSL https://raw.githubusercontent.com/hans2103/linkrot/main/install.sh | sh
+        - text: Check your site.
+          code: linkrot https://example.com

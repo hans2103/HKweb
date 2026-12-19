@@ -5,6 +5,7 @@
 //   - project screenshots: images/werk/<slug>.jpg  → public/images/werk/<slug>-<w>.<ext>
 //   - before/after shots:  images/werk/screens/<name>-<desktop|mobiel>.jpg
 //                          → public/images/werk/screens/<name>-<desktop|mobiel>-<w>.<ext>
+//   - open source:         images/projecten/<name>.png → public/images/projecten/<name>.<ext>
 //   - portrait:            public/images/Hans-2020.jpg → public/images/portret/hans-2020-<breed|vierkant>-<w>.<ext>
 //   - share image:         public/images/Hans-2020.jpg → public/images/og/hans-2020-1200x630.jpg
 //   - favicons:            images/logo/hkweb-icon.svg → public/favicon/*.png + favicon.ico
@@ -72,6 +73,18 @@ for (const file of (await readdir('images/werk/screens')).filter((f) => f.endsWi
         SCREEN_WIDTHS[device],
         (width) => ({ width })
     );
+}
+
+// Screenshots of open-source projects (sample data only), in their own size. PNG is
+// the fallback: text in a JPEG gets blurry.
+const PROJECT_FORMATS = { ...FORMATS, png: (img) => img.png({ palette: true, effort: 10 }) };
+await mkdir('public/images/projecten', { recursive: true });
+for (const file of (await readdir('images/projecten')).filter((f) => f.endsWith('.png'))) {
+    for (const ext of ['avif', 'webp', 'png']) {
+        const out = `public/images/projecten/${basename(file, '.png')}.${ext}`;
+        const { size } = await PROJECT_FORMATS[ext](sharp(`images/projecten/${file}`)).toFile(out);
+        log(out, size);
+    }
 }
 
 // Photo for the homepage hero: the whole landscape photo beside the text, and a

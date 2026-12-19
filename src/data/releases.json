@@ -1,0 +1,572 @@
+{
+    "google-tasks-mcp": [],
+    "hans2103_magento2_agentready": [
+        {
+            "version": "26.49.1",
+            "date": "2026-12-01",
+            "url": "https://github.com/hans2103/hans2103_magento2_agentready/releases/tag/v26.49.1",
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        },
+        {
+            "version": "26.49.0",
+            "date": "2026-12-01",
+            "url": "https://github.com/hans2103/hans2103_magento2_agentready/releases/tag/v26.49.0",
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        },
+        {
+            "version": "26.48.4",
+            "date": "2026-11-27",
+            "url": "https://github.com/hans2103/hans2103_magento2_agentready/releases/tag/v26.48.4",
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        }
+    ],
+    "hans2103_magento2_hyvadashboardgoogle": [
+        {
+            "version": "26.48.0",
+            "date": "2026-11-25",
+            "url": "https://github.com/hans2103/hans2103_magento2_hyvadashboardgoogle/releases/tag/v26.48.0",
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        }
+    ],
+    "hans2103_magento2_optionfilter": [
+        {
+            "version": "26.09.2",
+            "date": "2026-02-25",
+            "url": "https://github.com/hans2103/hans2103_magento2_optionfilter/releases/tag/26.09.2",
+            "zip": {
+                "name": "hans2103_optionfilter-26.09.2.zip",
+                "url": "https://github.com/hans2103/hans2103_magento2_optionfilter/releases/download/26.09.2/hans2103_optionfilter-26.09.2.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        },
+        {
+            "version": "26.09.1",
+            "date": "2026-02-23",
+            "url": "https://github.com/hans2103/hans2103_magento2_optionfilter/releases/tag/26.09.1",
+            "zip": {
+                "name": "hans2103_optionfilter-26.09.1.zip",
+                "url": "https://github.com/hans2103/hans2103_magento2_optionfilter/releases/download/26.09.1/hans2103_optionfilter-26.09.1.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        },
+        {
+            "version": "26.06.0",
+            "date": "2026-02-11",
+            "url": "https://github.com/hans2103/hans2103_magento2_optionfilter/releases/tag/26.06.0",
+            "zip": {
+                "name": "hans2103_optionfilter-26.06.0.zip",
+                "url": "https://github.com/hans2103/hans2103_magento2_optionfilter/releases/download/26.06.0/hans2103_optionfilter-26.06.0.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        }
+    ],
+    "linkrot": [
+        {
+            "version": "0.4.0",
+            "date": "2026-12-13",
+            "url": "https://github.com/hans2103/linkrot/releases/tag/v0.4.0",
+            "notes": {
+                "added": [],
+                "fixed": [
+                    "Links answered with 429 (too many requests) are checked a second time, one request per 1.5 seconds per host. Sites that slow down bots no longer fill the \"Doubt\" list with working links."
+                ],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "0.3.2",
+            "date": "2026-12-04",
+            "url": "https://github.com/hans2103/linkrot/releases/tag/v0.3.2",
+            "notes": {
+                "added": [],
+                "fixed": [
+                    "An error response that is not JSON (an empty or HTML 403/5xx page from a proxy) is now reported as not coming from Forgejo or GitHub, so it no longer reads like a token problem."
+                ],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "0.3.1",
+            "date": "2026-12-04",
+            "url": "https://github.com/hans2103/linkrot/releases/tag/v0.3.1",
+            "notes": {
+                "added": [
+                    "Report channel forgejo: one issue per site on Forgejo, Gitea or Codeberg, kept up to date like the GitHub channel."
+                ],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        }
+    ],
+    "magento-malware-scan": [],
+    "pkg_feedcurator": [
+        {
+            "version": "26.50.0",
+            "date": "2026-12-10",
+            "url": "https://github.com/hans2103/pkg_feedcurator/releases/tag/v26.50.0",
+            "zip": {
+                "name": "pkg_feedcurator-26.50.0.zip",
+                "url": "https://github.com/hans2103/pkg_feedcurator/releases/download/v26.50.0/pkg_feedcurator-26.50.0.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.48.0",
+            "date": "2026-11-26",
+            "url": "https://github.com/hans2103/pkg_feedcurator/releases/tag/v26.48.0",
+            "zip": {
+                "name": "pkg_feedcurator-26.48.0.zip",
+                "url": "https://github.com/hans2103/pkg_feedcurator/releases/download/v26.48.0/pkg_feedcurator-26.48.0.zip"
+            },
+            "notes": {
+                "added": [
+                    "RSS- en Atom-feeds inlezen",
+                    "Trefwoordfilter en samenvatting",
+                    "Feeditem omzetten naar artikelvelden",
+                    "Feeds importeren als conceptartikel",
+                    "Bestuur mailen met ondertekende beoordelingslinks",
+                    "Beoordelingspagina met publiceren en weggooien"
+                ],
+                "fixed": [
+                    "Trefwoord met alleen * matcht niet alles",
+                    "Trefwoord van alleen witruimte of nbsp matcht niet alles",
+                    "Titel van artikel begrensd op 255 tekens",
+                    "Bronregel in sitetaal, itemregel direct na opslaan, ongeldige items buiten selectie",
+                    "Geen beoordelingslinks bij een leeg sitegeheim",
+                    "Beoordelingspagina uitgesloten van paginacache"
+                ],
+                "rest": "maintenance"
+            }
+        }
+    ],
+    "pkg_informanagement": [
+        {
+            "version": "26.51.2",
+            "date": "2026-12-16",
+            "url": "https://github.com/hans2103/pkg_informanagement/releases/tag/v26.51.2",
+            "zip": {
+                "name": "pkg_informanagement-26.51.2.zip",
+                "url": "https://github.com/hans2103/pkg_informanagement/releases/download/v26.51.2/pkg_informanagement-26.51.2.zip"
+            },
+            "notes": {
+                "added": ["Thumbnails met quality=80 opvragen"],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.51.1",
+            "date": "2026-12-16",
+            "url": "https://github.com/hans2103/pkg_informanagement/releases/tag/v26.51.1",
+            "zip": {
+                "name": "pkg_informanagement-26.51.1.zip",
+                "url": "https://github.com/hans2103/pkg_informanagement/releases/download/v26.51.1/pkg_informanagement-26.51.1.zip"
+            },
+            "notes": {
+                "added": ["Afmetingen op de thumbnails tegen verspringen"],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.51.0",
+            "date": "2026-12-16",
+            "url": "https://github.com/hans2103/pkg_informanagement/releases/tag/v26.51.0",
+            "zip": {
+                "name": "pkg_informanagement-26.51.0.zip",
+                "url": "https://github.com/hans2103/pkg_informanagement/releases/download/v26.51.0/pkg_informanagement-26.51.0.zip"
+            },
+            "notes": {
+                "added": ["Thumbnails van de widget met loading=lazy"],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        }
+    ],
+    "plg_content_flickralbum": [
+        {
+            "version": "26.45.3",
+            "date": "2026-11-05",
+            "url": "https://github.com/hans2103/plg_content_flickralbum/releases/tag/26.45.3",
+            "zip": {
+                "name": "plg_content_flickralbum.zip",
+                "url": "https://github.com/hans2103/plg_content_flickralbum/releases/download/26.45.3/plg_content_flickralbum.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [
+                    "Pages that pass no page number to onContentPrepare, such as a contact page, no longer stop with a TypeError ($page may be null)."
+                ],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.45.2",
+            "date": "2026-11-05",
+            "url": "https://github.com/hans2103/plg_content_flickralbum/releases/tag/26.45.2",
+            "zip": {
+                "name": "plg_content_flickralbum.zip",
+                "url": "https://github.com/hans2103/plg_content_flickralbum/releases/download/26.45.2/plg_content_flickralbum.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.45.1",
+            "date": "2026-11-05",
+            "url": "https://github.com/hans2103/plg_content_flickralbum/releases/tag/26.45.1",
+            "zip": {
+                "name": "plg_content_flickralbum.zip",
+                "url": "https://github.com/hans2103/plg_content_flickralbum/releases/download/26.45.1/plg_content_flickralbum.zip"
+            },
+            "notes": {
+                "added": [
+                    "Update server: Joomla now finds new versions through update.xml.",
+                    "Dutch (nl-NL) language files."
+                ],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        }
+    ],
+    "plg_content_youtube": [
+        {
+            "version": "26.47.1",
+            "date": "2026-11-19",
+            "url": "https://github.com/hans2103/plg_content_youtube/releases/tag/26.47.1",
+            "zip": {
+                "name": "plg_content_youtube.zip",
+                "url": "https://github.com/hans2103/plg_content_youtube/releases/download/26.47.1/plg_content_youtube.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        },
+        {
+            "version": "26.47.0",
+            "date": "2026-11-18",
+            "url": "https://github.com/hans2103/plg_content_youtube/releases/tag/26.47.0",
+            "zip": {
+                "name": "plg_content_youtube.zip",
+                "url": "https://github.com/hans2103/plg_content_youtube/releases/download/26.47.0/plg_content_youtube.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        },
+        {
+            "version": "26.45.0",
+            "date": "2026-11-03",
+            "url": "https://github.com/hans2103/plg_content_youtube/releases/tag/26.45.0",
+            "zip": {
+                "name": "plg_content_youtube.zip",
+                "url": "https://github.com/hans2103/plg_content_youtube/releases/download/26.45.0/plg_content_youtube.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        }
+    ],
+    "plg_media-action_maxsize": [],
+    "plg_media-action_sanitizefilename": [
+        {
+            "version": "26.45.0",
+            "date": "2026-11-06",
+            "url": "https://github.com/hans2103/plg_media-action_sanitizefilename/releases/tag/26.45.0",
+            "zip": {
+                "name": "plg_media-action_sanitizefilename-26.45.0.zip",
+                "url": "https://github.com/hans2103/plg_media-action_sanitizefilename/releases/download/26.45.0/plg_media-action_sanitizefilename-26.45.0.zip"
+            },
+            "notes": {
+                "added": [
+                    "Transliterate to ASCII option: converts non-Latin scripts (Cyrillic, Arabic, ...) to ASCII before sanitizing, using the PHP intl extension with a fallback to the Joomla language transliteration",
+                    "Fallback basename (file-xxxxxxxx) when nothing usable is left after sanitizing",
+                    "Update server: update.xml and an <updateservers> entry in the manifest, so installed sites get updates through Joomla",
+                    "php_minimum (8.1.0) in the manifest"
+                ],
+                "fixed": [
+                    "Release notes are now taken from this changelog instead of always using the default text"
+                ],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "25.47.2",
+            "date": "2025-11-19",
+            "url": "https://github.com/hans2103/plg_media-action_sanitizefilename/releases/tag/25.47.2",
+            "zip": {
+                "name": "plg_media-action_sanitizefilename.zip",
+                "url": "https://github.com/hans2103/plg_media-action_sanitizefilename/releases/download/25.47.2/plg_media-action_sanitizefilename.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        },
+        {
+            "version": "25.47.1",
+            "date": "2025-11-18",
+            "url": "https://github.com/hans2103/plg_media-action_sanitizefilename/releases/tag/25.47.1",
+            "zip": {
+                "name": "plg_media-action_sanitizefilename.zip",
+                "url": "https://github.com/hans2103/plg_media-action_sanitizefilename/releases/download/25.47.1/plg_media-action_sanitizefilename.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        }
+    ],
+    "plg_system_agentready": [
+        {
+            "version": "26.49.0",
+            "date": "2026-12-01",
+            "url": "https://github.com/hans2103/plg_system_agentready/releases/tag/v26.49.0",
+            "zip": {
+                "name": "pkg_agentready-26.49.0.zip",
+                "url": "https://github.com/hans2103/plg_system_agentready/releases/download/v26.49.0/pkg_agentready-26.49.0.zip"
+            },
+            "notes": {
+                "added": ["Server card van publicmcp linken"],
+                "fixed": ["Taalstring llms.txt hersteld, server card-omschrijving bijgewerkt"],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.48.1",
+            "date": "2026-11-27",
+            "url": "https://github.com/hans2103/plg_system_agentready/releases/tag/v26.48.1",
+            "zip": {
+                "name": "pkg_agentready-26.48.1.zip",
+                "url": "https://github.com/hans2103/plg_system_agentready/releases/download/v26.48.1/pkg_agentready-26.48.1.zip"
+            },
+            "notes": {
+                "added": ["Canonical URL en taal in de frontmatter"],
+                "fixed": ["Schonere Markdown voor winkelpagina's"],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.48.0",
+            "date": "2026-11-24",
+            "url": "https://github.com/hans2103/plg_system_agentready/releases/tag/v26.48.0",
+            "zip": {
+                "name": "pkg_agentready-26.48.0.zip",
+                "url": "https://github.com/hans2103/plg_system_agentready/releases/download/v26.48.0/pkg_agentready-26.48.0.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": ["Alternate-link alleen als de pagina Markdown kan leveren"],
+                "rest": "maintenance"
+            }
+        }
+    ],
+    "plg_system_error404": [
+        {
+            "version": "26.06.02",
+            "date": "2026-02-10",
+            "url": "https://github.com/hans2103/plg_system_error404/releases/tag/v26.06.02",
+            "zip": {
+                "name": "plg_system_error404_v26.06.02.zip",
+                "url": "https://github.com/hans2103/plg_system_error404/releases/download/v26.06.02/plg_system_error404_v26.06.02.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "none"
+            }
+        },
+        {
+            "version": "26.06.01",
+            "date": "2026-02-09",
+            "url": "https://github.com/hans2103/plg_system_error404/releases/tag/v26.06.01",
+            "zip": {
+                "name": "plg_system_error404_v26.06.01.zip",
+                "url": "https://github.com/hans2103/plg_system_error404/releases/download/v26.06.01/plg_system_error404_v26.06.01.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "none"
+            }
+        },
+        {
+            "version": "26.06.00",
+            "date": "2026-02-09",
+            "url": "https://github.com/hans2103/plg_system_error404/releases/tag/v26.06.00",
+            "zip": {
+                "name": "plg_system_error404_v26.06.00.zip",
+                "url": "https://github.com/hans2103/plg_system_error404/releases/download/v26.06.00/plg_system_error404_v26.06.00.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "none"
+            }
+        }
+    ],
+    "plg_system_googletagmanager": [
+        {
+            "version": "26.51.00",
+            "date": "2026-12-16",
+            "url": "https://github.com/hans2103/plg_system_googletagmanager/releases/tag/26.51.00",
+            "zip": {
+                "name": "plg_system_googletagmanager-26.51.00.zip",
+                "url": "https://github.com/hans2103/plg_system_googletagmanager/releases/download/26.51.00/plg_system_googletagmanager-26.51.00.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.47.00",
+            "date": "2026-11-18",
+            "url": "https://github.com/hans2103/plg_system_googletagmanager/releases/tag/26.47.00",
+            "zip": {
+                "name": "plg_system_googletagmanager-26.47.00.zip",
+                "url": "https://github.com/hans2103/plg_system_googletagmanager/releases/download/26.47.00/plg_system_googletagmanager-26.47.00.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [
+                    "Native banner: Escape no longer closes the dialog while no choice is stored. Before, it closed with nothing saved and came back on the next page.",
+                    "Native banner: Customize moves focus to the first category checkbox; before, focus stayed on the button that the preferences view hides (WCAG 2.4.3). Reopening via the icon starts there too"
+                ],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.46.00",
+            "date": "2026-11-13",
+            "url": "https://github.com/hans2103/plg_system_googletagmanager/releases/tag/26.46.00",
+            "zip": {
+                "name": "plg_system_googletagmanager-26.46.00.zip",
+                "url": "https://github.com/hans2103/plg_system_googletagmanager/releases/download/26.46.00/plg_system_googletagmanager-26.46.00.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        }
+    ],
+    "plg_system_imagekit": [
+        {
+            "version": "26.19.02",
+            "date": "2026-05-07",
+            "url": "https://github.com/hans2103/plg_system_imagekit/releases/tag/v26.19.02",
+            "zip": {
+                "name": "plg_system_imagekit_v26.19.02.zip",
+                "url": "https://github.com/hans2103/plg_system_imagekit/releases/download/v26.19.02/plg_system_imagekit_v26.19.02.zip"
+            },
+            "notes": {
+                "added": [
+                    "New Delivery fieldset",
+                    "New Asset proxying fieldset (opt-in, requires a web origin configured on ImageKit)",
+                    "New Status diagnostics panel (custom StatusField): live configuration overview, sample rewritten image and asset URLs, and a copy-paste plain-text report (no secrets) for support tickets.",
+                    "Per-image opt-out: data-ik-skip on any <img> leaves that image alone; the attribute is stripped before the HTML reaches the browser.",
+                    "Extra transformations setting — comma-separated tokens appended to every image URL after w/q/f-auto (e.g. pr-true,c-at_max for progressive JPEG + max-fit cropping).",
+                    "Opt-in Strip \"-WxH\" suffix setting."
+                ],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        },
+        {
+            "version": "26.10.02",
+            "date": "2026-03-07",
+            "url": "https://github.com/hans2103/plg_system_imagekit/releases/tag/v26.10.02",
+            "zip": {
+                "name": "plg_system_imagekit_v26.10.02.zip",
+                "url": "https://github.com/hans2103/plg_system_imagekit/releases/download/v26.10.02/plg_system_imagekit_v26.10.02.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        },
+        {
+            "version": "26.10.01",
+            "date": "2026-03-07",
+            "url": "https://github.com/hans2103/plg_system_imagekit/releases/tag/v26.10.01",
+            "zip": {
+                "name": "plg_system_imagekit_v26.10.01.zip",
+                "url": "https://github.com/hans2103/plg_system_imagekit/releases/download/v26.10.01/plg_system_imagekit_v26.10.01.zip"
+            },
+            "notes": {
+                "added": [],
+                "fixed": [],
+                "rest": "other"
+            }
+        }
+    ],
+    "plg_system_publicmcp": [
+        {
+            "version": "26.50.0",
+            "date": "2026-12-13",
+            "url": "https://github.com/hans2103/plg_system_publicmcp/releases/tag/v26.50.0",
+            "zip": {
+                "name": "pkg_publicmcp-26.50.0.zip",
+                "url": "https://github.com/hans2103/plg_system_publicmcp/releases/download/v26.50.0/pkg_publicmcp-26.50.0.zip"
+            },
+            "notes": {
+                "added": [
+                    "Beter zoeken: elk woord telt, in willekeurige volgorde. Tekst tussen aanhalingstekens blijft één zin en treffers in de titel staan bovenaan.",
+                    "Zoeken op datum: met from en to. De eerstvolgende activiteit staat dan bovenaan.",
+                    "Rijkere items: datum van de laatste wijziging en de afbeelding met alt-tekst.",
+                    "Ophalen via een link: get_item accepteert ook de URL van een pagina op de site.",
+                    "Verbindingscontrole: een knop in de plugininstellingen die meldt waarom /mcp of de server card niet bereikbaar is.",
+                    "Tools van andere extensies: via het event onPublicMcpRegisterTools. Standaard uit."
+                ],
+                "fixed": [],
+                "rest": "maintenance"
+            }
+        }
+    ]
+}

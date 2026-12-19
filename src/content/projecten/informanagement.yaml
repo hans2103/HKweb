@@ -1,0 +1,99 @@
+repo: pkg_informanagement
+category: joomla
+licence: GPL-2.0+
+notesLang: nl
+related: [feed-curator]
+
+nl:
+    name: Informanagement
+    summary: >-
+        Fiscaal nieuws en InforWijzers voor accountantskantoren. Onofficieel; je hebt een eigen
+        abonnement nodig.
+    from: nieuwsfeed
+    to: artikelen in Joomla
+    works: Joomla 5.2+ en 6
+    headline: Het fiscale nieuws van je abonnement, vanzelf op je site
+    lead: >-
+        Een pakket voor accountantskantoren met een abonnement bij Informanagement. Het zet hun
+        nieuws als artikelen in Joomla en toont de InforWijzers.
+    problem: >-
+        Je kantoor betaalt voor actueel fiscaal nieuws, maar de koppelingen van Informanagement zijn
+        gemaakt voor WordPress. Wie met Joomla werkt, moet het nieuws zelf overnemen.
+    does:
+        - >-
+            Een geplande taak haalt het nieuws op en maakt er artikelen van, met afbeelding, rubriek
+            en bron. Past Informanagement een bericht aan, dan verandert je artikel mee. Heb je het
+            zelf bewerkt, dan blijft jouw versie staan.
+        - >-
+            Links uit hun nieuwsbrief komen uit bij het juiste artikel op je eigen site. De scripts
+            van de InforWijzers laden alleen op pagina’s waar je ze toont.
+    contains:
+        - De geplande taak die het nieuws ophaalt
+        - De plugin die links uit de nieuwsbrief doorstuurt
+        - De module voor de InforWijzers
+    needs:
+        - name: Abonnement
+          value: Een eigen abonnement bij Informanagement
+          note: >-
+              Dit pakket is niet gemaakt of ondersteund door Informanagement. Je krijgt van hen de
+              naam van het sjabloon, het kantoornummer en de code.
+        - name: Website
+          value: Joomla 5.2 of nieuwer, of Joomla 6
+        - name: Server
+          value: PHP 8.3 of nieuwer, MySQL of MariaDB
+        - name: Geplande taak
+          value: De Joomla-taakplanner, liefst gestart door cron
+    install:
+        - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
+        - >-
+            Maak een categorie voor het nieuws en een geplande taak van het type
+            `Import Informanagement news`. Vul het sjabloon in dat je van Informanagement kreeg.
+        - >-
+            Voeg voor de InforWijzers een module van het type `InforWijzers` toe, met je
+            kantoornummer en code.
+
+en:
+    name: Informanagement
+    summary: Dutch tax news for accountancy offices. Unofficial; you need your own subscription.
+    from: news feed
+    to: articles in Joomla
+    works: Joomla 5.2+ and 6
+    headline: The tax news you subscribe to, on your site by itself
+    lead: >-
+        A package for accountancy offices that subscribe to Informanagement, a Dutch publisher of tax
+        news. It imports their news as Joomla articles and shows their InforWijzers.
+    problem: >-
+        Your office pays for up-to-date tax news, but Informanagement’s plugins are made for
+        WordPress. If you use Joomla, you have to copy the news yourself.
+    does:
+        - >-
+            A scheduled task fetches the news and turns it into articles, with image, section and
+            source. When Informanagement changes an item, your article changes too. If you edited it
+            yourself, your version stays.
+        - >-
+            Links in their newsletter lead to the right article on your own site. The scripts of the
+            InforWijzers load only on pages that show them.
+    contains:
+        - The scheduled task that fetches the news
+        - The plugin that redirects newsletter links
+        - The module for the InforWijzers
+    needs:
+        - name: Subscription
+          value: Your own Informanagement subscription
+          note: >-
+              This package is not made or supported by Informanagement. They give you the template
+              name, office id and code.
+        - name: Website
+          value: Joomla 5.2 or newer, or Joomla 6
+        - name: Server
+          value: PHP 8.3 or newer, MySQL or MariaDB
+        - name: Scheduled task
+          value: The Joomla Task Scheduler, preferably started by cron
+    install:
+        - Download `{zip}` from GitHub and upload it via System → Install → Extensions.
+        - >-
+            Create a category for the news and a scheduled task of the type
+            `Import Informanagement news`. Fill in the template name Informanagement gave you.
+        - >-
+            For the InforWijzers, add a module of the type `InforWijzers` with your office id and
+            code.

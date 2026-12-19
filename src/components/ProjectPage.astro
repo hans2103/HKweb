@@ -1,0 +1,344 @@
+---
+// The page of one open-source project, in one language.
+import { OPEN_SOURCE } from '../data/open-source';
+import { PERSON_NAME, SITE_NAME, SITE_URL } from '../data/site';
+import Base from '../layouts/Base.astro';
+import { inlineCode } from '../lib/html';
+import { projectImage } from '../lib/images';
+import { formatDate, getProjects, type Lang, type Project, projectPath } from '../lib/projecten';
+import HelpBand from './HelpBand.astro';
+
+interface Props {
+    lang: Lang;
+    project: Project;
+}
+
+const { lang, project } = Astro.props;
+const { id, data, url, releases, latest } = project;
+const t = OPEN_SOURCE[lang];
+const text = data[lang];
+
+const related = (await getProjects()).filter((other) =>
+    data.related.some((item) => item.id === other.id)
+);
+const licence = data.licence.replace('+', ` ${t.orLater}`);
+const install = text.install.map((step) => {
+    const { text: line, code } = typeof step === 'string' ? { text: step, code: '' } : step;
+    return { html: inlineCode(line.replace('{zip}', latest?.zip?.name ?? 'zip')), code };
+});
+
+const path = projectPath(lang, id);
+const pageUrl = SITE_URL + path;
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'SoftwareSourceCode',
+            '@id': `${pageUrl}#software`,
+            name: text.name,
+            description: text.lead,
+            url: pageUrl,
+            codeRepository: url,
+            license: `https://spdx.org/licenses/${data.licence.replace(/^(GPL-.+?)(\+?)$/, (_, name, plus) => name + (plus ? '-or-later' : '-only'))}.html`,
+            isAccessibleForFree: true,
+            author: { '@id': `${SITE_URL}/#person`, name: PERSON_NAME },
+            ...(latest && { version: latest.version, dateModified: latest.date })
+        },
+        {
+            '@type': 'WebPage',
+            '@id': pageUrl,
+            url: pageUrl,
+            name: `${text.name} | ${SITE_NAME}`,
+            inLanguage: lang === 'nl' ? 'nl-NL' : 'en',
+            about: { '@id': `${pageUrl}#software` },
+            breadcrumb: {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Open source',
+                        item: SITE_URL + projectPath(lang)
+                    },
+                    { '@type': 'ListItem', position: 2, name: text.name, item: pageUrl }
+                ]
+            }
+        }
+    ]
+};
+---
+
+<Base
+    title={`${text.name}: ${t.kind[data.category]} | ${SITE_NAME}`}
+    description={text.lead}
+    lang={lang}
+    alternates={{ nl: projectPath('nl', id), en: projectPath('en', id) }}
+    ogType="article"
+    jsonLd={jsonLd}>
+    <header class="project-header container">
+        <nav class="breadcrumb" aria-label={t.breadcrumb}>
+            <ol>
+                <li>
+                    <a href={projectPath(lang)}>Open source</a>
+                </li>
+                <li>
+                    <a href={path} aria-current="page">
+                        {text.name}
+                    </a>
+                </li>
+            </ol>
+        </nav>
+        <h1>
+            <span class="project-header__name">
+                {text.name}
+                <span class="visually-hidden">:</span>
+            </span>
+            {text.headline}
+        </h1>
+        <p class="project-header__lead">{text.lead}</p>
+        <div class="project-header__actions">
+            {latest?.zip ? (
+                <a class="button button--cta" href={latest.zip.url}>
+                    {t.download} {latest.version}
+                </a>
+            ) : (
+                <a class="button button--cta" href="#installeren">
+                    {t.toInstall}
+                </a>
+            )}
+            <a class="text-link" href={url}>
+                {t.code}
+            </a>
+        </div>
+        <dl class="case-meta">
+            <div>
+                <dt>{t.facts.works}</dt>
+                <dd>{text.works}</dd>
+            </div>
+            <div>
+                <dt>{t.facts.updated}</dt>
+                <dd>{latest ? formatDate(lang, latest.date, 'long') : t.noRelease}</dd>
+            </div>
+            <div>
+                <dt>{t.facts.licence}</dt>
+                <dd>{licence}</dd>
+            </div>
+            <div>
+                <dt>{t.facts.price}</dt>
+                <dd>{t.facts.free}</dd>
+            </div>
+        </dl>
+    </header>
+
+    <section class="project-section section--surface" aria-labelledby="herkenbaar-titel">
+        <div class="split container">
+            <h2 id="herkenbaar-titel">{t.problem}</h2>
+            <p class="project-problem" set:html={inlineCode(text.problem)} />
+        </div>
+    </section>
+
+    {text.story ? (
+        <section class="project-section section--inverse" aria-labelledby="voorbeeld-titel">
+            <div class="story container">
+                <div class="story__card">
+                    <p>{text.story.card.label}</p>
+                    <p class="story__title">{text.story.card.title}</p>
+                    <dl>
+                        {text.story.card.rows.map(({ name, value }) => (
+                            <div>
+                                <dt>{name}</dt>
+                                <dd>{value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+                <div class="flow">
+                    <h2 id="voorbeeld-titel">{text.story.title}</h2>
+                    <ol class="story__steps">
+                        {text.story.steps.map(({ title, text: line }) => (
+                            <li>
+                                <h3>{title}</h3>
+                                <p class="muted">{line}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </div>
+        </section>
+    ) : (
+        <section class="project-section section--inverse" aria-labelledby="voorbeeld-titel">
+            <div class="container">
+                <h2 id="voorbeeld-titel" class="visually-hidden">
+                    {t.example}
+                </h2>
+                {text.example ? (
+                    <div class="panes">
+                        {[text.example.before, text.example.after].map(({ label, code }) => (
+                            <figure>
+                                <figcaption>{label}</figcaption>
+                                <pre><code set:text={code.trimEnd()} /></pre>
+                            </figure>
+                        ))}
+                    </div>
+                ) : (
+                    <p class="from-to from-to--large">
+                        <code>{text.from}</code>
+                        <span class="visually-hidden">{t.becomes}</span>
+                        <strong>{text.to}</strong>
+                    </p>
+                )}
+            </div>
+        </section>
+    )}
+
+    <section class="project-section" aria-labelledby="wat-titel">
+        <div class:list={['container', { 'with-image': data.image }]}>
+            <div class="flow">
+                <h2 id="wat-titel">{text.doesTitle ?? t.does}</h2>
+                <div class="project-does">
+                    {text.does.map((line) => (
+                        <p set:html={inlineCode(line)} />
+                    ))}
+                </div>
+                {text.contains && (
+                    <>
+                        <h3>{t.contains}</h3>
+                        <ul class="plain-list">
+                            {text.contains.map((item) => (
+                                <li>{item}</li>
+                            ))}
+                        </ul>
+                    </>
+                )}
+            </div>
+            {data.image && text.image && (
+                <figure class="shot">
+                    <picture>
+                        <source type="image/avif" srcset={projectImage(data.image.name, 'avif')} />
+                        <source type="image/webp" srcset={projectImage(data.image.name, 'webp')} />
+                        <img
+                            src={projectImage(data.image.name, 'png')}
+                            alt={text.image.alt}
+                            width={data.image.width}
+                            height={data.image.height}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </picture>
+                    <figcaption>{text.image.caption}</figcaption>
+                </figure>
+            )}
+        </div>
+    </section>
+
+    <section class="project-section project-section--continued" aria-labelledby="nodig-titel">
+        <div class="container flow">
+            <h2 id="nodig-titel">{t.needs}</h2>
+            <dl class="needs">
+                {text.needs.map(({ name, value, note }) => (
+                    <div>
+                        <dt>{name}</dt>
+                        <dd>
+                            <span set:html={inlineCode(value)} />
+                            {note && <small set:html={inlineCode(note)} />}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+    </section>
+
+    <section
+        id="installeren"
+        class="project-section section--surface"
+        aria-labelledby="installeren-titel">
+        <div class="split container">
+            <h2 id="installeren-titel">{t.install}</h2>
+            <ol class="install">
+                {install.map(({ html, code }) => (
+                    <li>
+                        <p set:html={html} />
+                        {code && <pre><code set:text={code.trimEnd()} /></pre>}
+                    </li>
+                ))}
+            </ol>
+        </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="nieuw-titel">
+        <div class="container flow">
+            <h2 id="nieuw-titel">{t.news}</h2>
+            {latest ? (
+                <>
+                    <ol class="versions">
+                        {releases.map(({ version, date, url: page, notes }) => (
+                            <li>
+                                <div>
+                                    <h3>{version}</h3>
+                                    <time datetime={date}>{formatDate(lang, date, 'long')}</time>
+                                </div>
+                                <div>
+                                    {(['added', 'fixed'] as const).map(
+                                        (kind) =>
+                                            notes[kind].length > 0 && (
+                                                <>
+                                                    <h4>{t[kind]}</h4>
+                                                    <ul
+                                                        class="plain-list"
+                                                        lang={
+                                                            data.notesLang === lang
+                                                                ? undefined
+                                                                : data.notesLang
+                                                        }>
+                                                        {notes[kind].map((item) => (
+                                                            <li>{item}</li>
+                                                        ))}
+                                                    </ul>
+                                                </>
+                                            )
+                                    )}
+                                    {notes.added.length + notes.fixed.length === 0 &&
+                                        (notes.rest === 'other' ? (
+                                            <a class="text-link" href={page}>
+                                                {t.otherNotes}
+                                                <span class="visually-hidden">({version})</span>
+                                            </a>
+                                        ) : (
+                                            <p class="muted">
+                                                {notes.rest === 'none' ? t.noNotes : t.maintenance}
+                                            </p>
+                                        ))}
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                    <a class="text-link" href={`${url}/releases`}>
+                        {t.allVersions}
+                    </a>
+                </>
+            ) : (
+                <p class="muted">{t.noVersions}</p>
+            )}
+        </div>
+    </section>
+
+    {related.length > 0 && (
+        <section class="project-section project-section--continued" aria-labelledby="past-titel">
+            <div class="container flow">
+                <h2 id="past-titel">{t.related}</h2>
+                <ul class="related">
+                    {related.map((other) => (
+                        <li>
+                            <h3>
+                                <a href={projectPath(lang, other.id)}>{other.data[lang].name}</a>
+                            </h3>
+                            <p class="muted">{other.data[lang].summary}</p>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </section>
+    )}
+
+    <HelpBand lang={lang} />
+</Base>

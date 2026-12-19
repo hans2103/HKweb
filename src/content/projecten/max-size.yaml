@@ -1,0 +1,71 @@
+repo: plg_media-action_maxsize
+category: joomla
+licence: GPL-3.0
+notesLang: en
+related: [sanitize-filename, imagekit]
+
+nl:
+    name: Max Size
+    summary: Maakt te grote afbeeldingen kleiner bij het uploaden.
+    from: 6000 × 4000 pixels
+    to: 3000 × 2000 pixels
+    works: Joomla 4, 5 en 6
+    headline: Te grote foto’s worden kleiner, al bij het uploaden
+    lead: >-
+        Een plugin die een geüploade afbeelding verkleint als die groter is dan het maximum dat jij
+        instelt. De verhouding blijft gelijk.
+    problem: >-
+        Foto’s komen rechtstreeks van een camera of telefoon je site op. Na een jaar is de mediamap
+        vele gigabytes groot en duurt elke back-up langer.
+    does:
+        - >-
+            De langste zijde wordt 3000 pixels, of de maat die je zelf kiest. Een afbeelding die al
+            klein genoeg is, blijft zoals hij is.
+        - Het werkt voor JPG, PNG, GIF, WebP en AVIF. Voor AVIF moet je server dat formaat ondersteunen.
+    needs:
+        - name: Website
+          value: Joomla 4, 5 of 6
+        - name: Server
+          value: PHP 8.1 of nieuwer
+        - name: Let op
+          value: Het origineel wordt niet bewaard
+          note: Bewaar foto’s die je ook wilt drukken dus ergens anders.
+    install:
+        - >-
+            Er is nog geen release. Kies op GitHub voor Code → Download ZIP en upload dat bestand via
+            Systeem → Installeren → Extensies.
+        - Zet `Media Action - Max Size` aan bij Systeem → Plugins.
+        - Stel het maximum in pixels in. Met 0 staat het verkleinen uit.
+
+en:
+    name: Max Size
+    summary: Makes images that are too large smaller on upload.
+    from: 6000 × 4000 pixels
+    to: 3000 × 2000 pixels
+    works: Joomla 4, 5 and 6
+    headline: Photos that are too large get smaller on upload
+    lead: >-
+        A plugin that scales down an uploaded image when it is larger than the maximum you set. The
+        proportions stay the same.
+    problem: >-
+        Photos go straight from a camera or phone onto your site. After a year the media folder is many
+        gigabytes and every backup takes longer.
+    does:
+        - >-
+            The longest side becomes 3000 pixels, or the size you choose. An image that is already
+            small enough stays as it is.
+        - It works for JPG, PNG, GIF, WebP and AVIF. For AVIF, your server has to support the format.
+    needs:
+        - name: Website
+          value: Joomla 4, 5 or 6
+        - name: Server
+          value: PHP 8.1 or newer
+        - name: Note
+          value: The original is not kept
+          note: Keep photos you also want to print somewhere else.
+    install:
+        - >-
+            There is no release yet. On GitHub, choose Code → Download ZIP and upload that file via
+            System → Install → Extensions.
+        - Enable `Media Action - Max Size` under System → Plugins.
+        - Set the maximum in pixels. With 0, scaling is off.

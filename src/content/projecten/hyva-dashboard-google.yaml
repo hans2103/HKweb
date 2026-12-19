@@ -1,0 +1,95 @@
+repo: hans2103_magento2_hyvadashboardgoogle
+category: magento
+licence: GPL-2.0+
+notesLang: en
+related: [agent-ready-magento, option-filter]
+
+nl:
+    name: Hyvä Dashboard Google
+    summary: Search Console en GA4 in het Hyvä Admin Dashboard, naast je echte bestellingen.
+    from: GA4 en Search Console
+    to: drie widgets in je beheer
+    works: Magento 2.4 met Hyvä Admin Dashboard
+    headline: Zie in je beheer of Google je verkopen goed telt
+    lead: >-
+        Een module met drie widgets voor het Hyvä Admin Dashboard: zoekopdrachten, zoekprestaties en
+        een vergelijking van GA4 met je echte bestellingen.
+    problem: >-
+        Google Analytics zegt dat je dertig bestellingen had, Magento zegt zesendertig. Je merkt het
+        pas als een campagne op de verkeerde cijfers is bijgestuurd.
+    does:
+        - >-
+            De vergelijking zet bestellingen en omzet uit Magento naast wat GA4 heeft gemeten, met het
+            verschil in procenten. Je ziet precies welke bestellingen in GA4 ontbreken en klikt door
+            naar de bestelling.
+        - >-
+            De twee andere widgets tonen waar mensen in Google op zoeken voordat ze je shop vinden, en
+            hoe het aantal klikken verloopt. Elke widget hoort bij één winkel.
+    needs:
+        - name: Dashboard
+          value: Hyvä Admin Dashboard
+          note: Dat is een betaald product van Hyvä. Deze module voegt er alleen widgets aan toe.
+        - name: Webshop
+          value: Magento 2.4, getest op 2.4.9
+        - name: Server
+          value: PHP 8.2 of nieuwer, en Composer
+        - name: Account
+          value: Een Google Cloud-project met een serviceaccount
+          note: Met leesrechten op je GA4-property en in Search Console. De README legt het stap voor stap uit.
+    install:
+        - text: Installeer de module met Composer.
+          code: |
+              composer require hans2103/magento2-hyva-dashboard-google
+              bin/magento module:enable Hans2103_HyvaDashboardGoogle
+              bin/magento setup:upgrade
+              bin/magento cache:flush
+        - >-
+            Vul bij Stores → Configuration → Services → Hyvä Dashboard Google de sleutel van je
+            serviceaccount in, en per winkel de GA4-property en het adres in Search Console.
+        - text: Test de verbinding en voeg daarna de widgets toe aan je dashboard.
+          code: bin/magento hans2103:dashboard-google:test
+
+en:
+    name: Hyvä Dashboard Google
+    summary: Search Console and GA4 in the Hyvä Admin Dashboard, next to your real orders.
+    from: GA4 and Search Console
+    to: three widgets in your admin
+    works: Magento 2.4 with Hyvä Admin Dashboard
+    headline: See in your admin whether Google counts your sales right
+    lead: >-
+        A module with three widgets for the Hyvä Admin Dashboard: search queries, search performance and
+        a comparison of GA4 with your real orders.
+    problem: >-
+        Google Analytics says you had thirty orders, Magento says thirty-six. You only notice after a
+        campaign has been adjusted to the wrong numbers.
+    does:
+        - >-
+            The comparison puts orders and revenue from Magento next to what GA4 measured, with the
+            difference in per cent. You see exactly which orders are missing in GA4 and click through
+            to the order.
+        - >-
+            The other two widgets show what people search for in Google before they find your shop, and
+            how the number of clicks develops. Each widget covers one store view.
+    needs:
+        - name: Dashboard
+          value: Hyvä Admin Dashboard
+          note: That is a paid product by Hyvä. This module only adds widgets to it.
+        - name: Shop
+          value: Magento 2.4, tested on 2.4.9
+        - name: Server
+          value: PHP 8.2 or newer, and Composer
+        - name: Account
+          value: A Google Cloud project with a service account
+          note: With read access to your GA4 property and Search Console. The README explains it step by step.
+    install:
+        - text: Install the module with Composer.
+          code: |
+              composer require hans2103/magento2-hyva-dashboard-google
+              bin/magento module:enable Hans2103_HyvaDashboardGoogle
+              bin/magento setup:upgrade
+              bin/magento cache:flush
+        - >-
+            Under Stores → Configuration → Services → Hyvä Dashboard Google, fill in the key of your
+            service account, and the GA4 property and Search Console address for each store view.
+        - text: Test the connection, then add the widgets to your dashboard.
+          code: bin/magento hans2103:dashboard-google:test

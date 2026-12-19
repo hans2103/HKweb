@@ -1,0 +1,122 @@
+---
+// The overview of all open-source projects, in one language.
+import { OPEN_SOURCE } from '../data/open-source';
+import { PERSON_NAME, SITE_URL } from '../data/site';
+import Base from '../layouts/Base.astro';
+import { formatDate, getProjects, type Lang, projectPath } from '../lib/projecten';
+import HelpBand from './HelpBand.astro';
+
+interface Props {
+    lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = OPEN_SOURCE[lang];
+const projects = await getProjects();
+const recent = projects.filter(({ latest }) => latest).slice(0, 4);
+
+const filters = (['all', 'joomla', 'magento', 'tools'] as const).map((id) => ({
+    id,
+    label: t.categories[id],
+    count: projects.filter(({ data }) => id === 'all' || data.category === id).length
+}));
+
+const pageUrl = SITE_URL + projectPath(lang);
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': pageUrl,
+    url: pageUrl,
+    name: t.heading,
+    description: t.description,
+    inLanguage: lang === 'nl' ? 'nl-NL' : 'en',
+    author: { '@id': `${SITE_URL}/#person`, name: PERSON_NAME },
+    mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: projects.map((project, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: project.data[lang].name,
+            url: SITE_URL + projectPath(lang, project.id)
+        }))
+    }
+};
+---
+
+<Base
+    title={t.title}
+    description={t.description}
+    lang={lang}
+    alternates={{ nl: projectPath('nl'), en: projectPath('en') }}
+    jsonLd={jsonLd}>
+    <header class="section--inverse">
+        <div class="projects-intro container">
+            <div>
+                <h1>{t.heading}</h1>
+                <p class="muted">{t.lead}</p>
+            </div>
+            <div>
+                <h2>{t.recent}</h2>
+                <ul>
+                    {recent.map(({ id, data, latest }) => (
+                        <li>
+                            <a href={projectPath(lang, id)}>{data[lang].name}</a>
+                            <span>
+                                {latest!.version}, {formatDate(lang, latest!.date)}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <section class="projects container" aria-labelledby="projecten-titel">
+        <h2 id="projecten-titel" class="visually-hidden">
+            {t.list}
+        </h2>
+        <fieldset class="filter">
+            <legend class="visually-hidden">{t.filter}</legend>
+            {filters.map(({ id, label, count }) => (
+                <label>
+                    <input
+                        type="radio"
+                        name="filter"
+                        id={`filter-${id}`}
+                        value={id}
+                        checked={id === 'all'}
+                        autocomplete="off"
+                    />
+                    {label} ({count})
+                </label>
+            ))}
+        </fieldset>
+        <ul class="project-list">
+            {projects.map(({ id, data, latest }) => (
+                <li data-category={data.category}>
+                    <div class="project-list__name">
+                        <h3>
+                            <a href={projectPath(lang, id)}>{data[lang].name}</a>
+                        </h3>
+                        <p>{data[lang].summary}</p>
+                    </div>
+                    <p class="from-to">
+                        <code>{data[lang].from}</code>
+                        <span class="visually-hidden">{t.becomes}</span>
+                        <strong>{data[lang].to}</strong>
+                    </p>
+                    <p class="project-list__meta">
+                        <span>{data[lang].works}</span>
+                        <span>
+                            {latest
+                                ? `${latest.version}, ${formatDate(lang, latest.date)}`
+                                : t.noRelease}
+                        </span>
+                    </p>
+                </li>
+            ))}
+        </ul>
+    </section>
+
+    <HelpBand lang={lang} />
+</Base>

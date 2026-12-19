@@ -1,0 +1,71 @@
+repo: plg_system_imagekit
+category: joomla
+licence: GPL-2.0+
+notesLang: en
+related: [max-size, sanitize-filename]
+
+nl:
+    name: ImageKit
+    summary: Afbeeldingen via het CDN van ImageKit. Je hebt een account bij ImageKit nodig.
+    from: foto.jpg
+    to: AVIF of WebP, in de juiste maat
+    works: Joomla 6
+    headline: Elke afbeelding licht en op maat, zonder extra werk
+    lead: >-
+        Een plugin die de afbeeldingen op je Joomla-site via ImageKit laat lopen. Elke bezoeker krijgt
+        het lichtste formaat dat de browser aankan, in de maat die past.
+    problem: >-
+        Een redacteur zet een foto van vier megabyte in een artikel. Op een telefoon duurt het laden
+        eindeloos, en niemand heeft tijd om van elke foto vijf versies te maken.
+    does:
+        - >-
+            De plugin past de afbeeldingen in je pagina’s aan: ImageKit maakt er AVIF of WebP van en
+            de browser kiest zelf de maat. Aan je artikelen verandert niets.
+        - >-
+            Je stelt de kwaliteit en de breedtes één keer in, en kunt er per afbeelding van afwijken.
+            Mappen die niet mee hoeven te doen, sluit je uit.
+    needs:
+        - name: Account
+          value: Een account bij ImageKit.io
+          note: ImageKit is een externe dienst met eigen tarieven.
+        - name: Website
+          value: Joomla 6
+        - name: Server
+          value: PHP 8.3 of nieuwer, met curl
+    install:
+        - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
+        - Zet `System - ImageKit` aan bij Systeem → Plugins.
+        - Vul het adres en de sleutels van je ImageKit-account in.
+
+en:
+    name: ImageKit
+    summary: Images through the ImageKit CDN. You need an ImageKit account.
+    from: photo.jpg
+    to: AVIF or WebP, in the right size
+    works: Joomla 6
+    headline: Every image light and the right size, without extra work
+    lead: >-
+        A plugin that serves the images on your Joomla site through ImageKit. Every visitor gets the
+        lightest format their browser can handle, in the size that fits.
+    problem: >-
+        An editor puts a four-megabyte photo in an article. On a phone it takes forever to load, and
+        nobody has time to make five versions of every photo.
+    does:
+        - >-
+            The plugin changes the images in your pages: ImageKit turns them into AVIF or WebP and the
+            browser picks the size. Nothing changes in your articles.
+        - >-
+            You set the quality and the widths once, and can change them for a single image. Folders
+            that shouldn’t take part can be left out.
+    needs:
+        - name: Account
+          value: An account at ImageKit.io
+          note: ImageKit is an external service with its own prices.
+        - name: Website
+          value: Joomla 6
+        - name: Server
+          value: PHP 8.3 or newer, with curl
+    install:
+        - Download `{zip}` from GitHub and upload it via System → Install → Extensions.
+        - Enable `System - ImageKit` under System → Plugins.
+        - Fill in the address and the keys of your ImageKit account.

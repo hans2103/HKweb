@@ -1,0 +1,128 @@
+repo: plg_system_agentready
+category: joomla
+licence: GPL-2.0
+notesLang: nl
+related: [public-mcp, agent-ready-magento]
+
+nl:
+    name: Agent Ready
+    summary: Elke pagina ook als Markdown voor AI-agents, zonder betaalde CDN-functie.
+    from: 'Accept: text/markdown'
+    to: schone tekst zonder menu’s
+    works: Joomla 5.3.3+ en 6
+    headline: AI-agents lezen je site zonder de rommel eromheen
+    lead: >-
+        Een plugin die elke pagina van je Joomla-site ook als schone tekst aanbiedt. Bezoekers met
+        een browser zien precies dezelfde site als eerst.
+    problem: >-
+        Steeds meer mensen vragen een AI-assistent om je openingstijden of aanbod op te zoeken. Die
+        krijgt een pagina vol menu’s, scripts en opmaak, en moet daar het antwoord uit vissen.
+    example:
+        before:
+            label: Wat een agent zonder plugin krijgt
+            code: |
+                <div class="offcanvas-wrap">
+                  <nav class="mod-menu navbar">
+                    <ul class="nav menu">
+                      <li class="item-101"><a href="/">…
+                <script src="/media/vendor/…">
+                <main><h1>Openingstijden</h1>
+                  <p>Wij zijn open van…
+                <footer class="container-footer">
+        after:
+            label: Wat een agent met Agent Ready krijgt
+            code: |
+                ---
+                title: Openingstijden
+                description: Wanneer je terechtkunt
+                ---
+
+                # Openingstijden
+
+                Wij zijn open van maandag tot en
+                met vrijdag, van 9.00 tot 17.00 uur.
+    does:
+        - >-
+            Vraagt een agent om Markdown, dan stuurt de plugin alleen de inhoud: titel,
+            beschrijving, tekst en de gestructureerde gegevens van de pagina. Ingelogde gebruikers
+            krijgen altijd de gewone pagina.
+        - >-
+            Elke pagina vertelt ook waar een agent meer over je site vindt, zoals je `llms.txt` en
+            de sitemap. Een betaald Cloudflare-abonnement is niet nodig.
+    needs:
+        - name: Website
+          value: Joomla 5.3.3 of nieuwer, of Joomla 6
+        - name: Server
+          value: PHP 8.3 of nieuwer
+          note: Verder niets te installeren; alles zit in het pakket.
+        - name: Optioneel
+          value: Public MCP
+          note: >-
+              Dan verwijst Agent Ready ook naar je MCP-server. Soms is daarvoor één regel in nginx
+              nodig.
+    install:
+        - Download `{zip}` van GitHub.
+        - Ga in Joomla naar Systeem → Installeren → Extensies en upload het bestand.
+        - >-
+            Klaar. De plugin staat aan en werkt met de standaardinstellingen. Updates verschijnen in
+            Joomla zelf.
+
+en:
+    name: Agent Ready
+    summary: Every page as Markdown for AI agents too, without a paid CDN feature.
+    from: 'Accept: text/markdown'
+    to: clean text without menus
+    works: Joomla 5.3.3+ and 6
+    headline: AI agents read your site without the clutter around it
+    lead: >-
+        A plugin that also offers every page of your Joomla site as clean text. Visitors with a
+        browser see exactly the same site as before.
+    problem: >-
+        More and more people ask an AI assistant to look up your opening hours or what you offer. It
+        gets a page full of menus, scripts and markup, and has to fish the answer out of that.
+    example:
+        before:
+            label: What an agent gets without the plugin
+            code: |
+                <div class="offcanvas-wrap">
+                  <nav class="mod-menu navbar">
+                    <ul class="nav menu">
+                      <li class="item-101"><a href="/">…
+                <script src="/media/vendor/…">
+                <main><h1>Opening hours</h1>
+                  <p>We are open from…
+                <footer class="container-footer">
+        after:
+            label: What an agent gets with Agent Ready
+            code: |
+                ---
+                title: Opening hours
+                description: When you can visit us
+                ---
+
+                # Opening hours
+
+                We are open Monday to Friday,
+                from 9 am to 5 pm.
+    does:
+        - >-
+            When an agent asks for Markdown, the plugin sends only the content: title, description,
+            text and the structured data of the page. Logged-in users always get the normal page.
+        - >-
+            Every page also tells an agent where to find more about your site, such as your
+            `llms.txt` and the sitemap. You don’t need a paid Cloudflare plan.
+    needs:
+        - name: Website
+          value: Joomla 5.3.3 or newer, or Joomla 6
+        - name: Server
+          value: PHP 8.3 or newer
+          note: Nothing else to install; everything is in the package.
+        - name: Optional
+          value: Public MCP
+          note: Agent Ready then points to your MCP server too. Sometimes that takes one line in nginx.
+    install:
+        - Download `{zip}` from GitHub.
+        - In Joomla, go to System → Install → Extensions and upload the file.
+        - >-
+            Done. The plugin is enabled and works with the default settings. Updates show up in
+            Joomla itself.

@@ -1,0 +1,77 @@
+repo: plg_content_flickralbum
+category: joomla
+licence: GPL-3.0
+notesLang: en
+related: [youtube, imagekit]
+
+nl:
+    name: Flickr Album
+    summary: Een Flickr-album in je artikel met één korte code.
+    from: '{flickr album=…}'
+    to: fotoalbum in het artikel
+    works: Joomla 5 en 6
+    headline: Je Flickr-album in een artikel, met één korte code
+    lead: >-
+        Een plugin die een korte code in je artikel vervangt door een bladerbaar album van Flickr. De
+        foto’s blijven op Flickr staan.
+    problem: >-
+        Na elk evenement staan er honderd foto’s op Flickr. Ze nog eens uploaden naar je site kost een
+        avond, en de insluitcode van Flickr verdwijnt zodra iemand het artikel opslaat.
+    does:
+        - >-
+            Je zet het nummer van het album in het artikel; de plugin maakt er het album van. Je
+            Flickr-naam stel je één keer in. Werk je met meer accounts, dan geef je die per album mee.
+        - >-
+            De plugin gebruikt hetzelfde adres als de insluitcode van Flickr zelf. Voeg je later
+            foto’s toe op Flickr, dan staan ze ook op je site.
+    needs:
+        - name: Website
+          value: Joomla 5 of 6
+        - name: Server
+          value: PHP 8.1 of nieuwer
+        - name: Account
+          value: Een openbaar album op Flickr
+        - name: Optioneel
+          value: Een regel in je Content Security Policy
+          note: 'Alleen als je site er een heeft: sta frames van `embedr.flickr.com` toe.'
+    install:
+        - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
+        - Zet `Content - Flickr Album` aan bij Systeem → Plugins en vul je Flickr-gebruiker in.
+        - text: Zet de code in je artikel. Het nummer staat in het webadres van je album.
+          code: '{flickr album=72177720301234567}'
+
+en:
+    name: Flickr Album
+    summary: A Flickr album in your article with one short tag.
+    from: '{flickr album=…}'
+    to: photo album in the article
+    works: Joomla 5 and 6
+    headline: Your Flickr album in an article, with one short tag
+    lead: >-
+        A plugin that replaces a short tag in your article with a Flickr album visitors can browse.
+        The photos stay on Flickr.
+    problem: >-
+        After every event there are a hundred photos on Flickr. Uploading them to your site again takes
+        an evening, and Flickr’s embed code disappears as soon as someone saves the article.
+    does:
+        - >-
+            You put the album number in the article; the plugin turns it into the album. You set your
+            Flickr name once. If you use several accounts, you add the user to the tag.
+        - >-
+            The plugin uses the same address as Flickr’s own embed code. Photos you add on Flickr
+            later also show up on your site.
+    needs:
+        - name: Website
+          value: Joomla 5 or 6
+        - name: Server
+          value: PHP 8.1 or newer
+        - name: Account
+          value: A public album on Flickr
+        - name: Optional
+          value: A line in your Content Security Policy
+          note: 'Only if your site has one: allow frames from `embedr.flickr.com`.'
+    install:
+        - Download `{zip}` from GitHub and upload it via System → Install → Extensions.
+        - Enable `Content - Flickr Album` under System → Plugins and fill in your Flickr user.
+        - text: Put the tag in your article. The number is in the web address of your album.
+          code: '{flickr album=72177720301234567}'

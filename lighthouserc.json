@@ -6,7 +6,10 @@
                 "http://localhost/index.html",
                 "http://localhost/werk/oeteldonk-org.html",
                 "http://localhost/werk/hendrien-org.html",
-                "http://localhost/algemene-voorwaarden.html"
+                "http://localhost/algemene-voorwaarden.html",
+                "http://localhost/open-source.html",
+                "http://localhost/open-source/feed-curator.html",
+                "http://localhost/en/open-source/agent-ready.html"
             ],
             "numberOfRuns": 3,
             "settings": {

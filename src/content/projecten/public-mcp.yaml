@@ -1,0 +1,77 @@
+repo: plg_system_publicmcp
+category: joomla
+licence: GPL-2.0+
+notesLang: nl
+related: [agent-ready, google-tasks-mcp]
+
+nl:
+    name: Public MCP
+    summary: Laat AI-assistenten je agenda en nieuws doorzoeken. Alleen lezen.
+    from: '“Wat is er zaterdag te doen?”'
+    to: antwoord uit je eigen agenda
+    works: Joomla 5.3.3+ en 6
+    headline: AI-assistenten zoeken in je eigen agenda en nieuws
+    lead: >-
+        Een plugin die van je Joomla-site een openbare bron maakt voor Claude, ChatGPT en andere
+        assistenten. Ze kunnen zoeken en lezen, verder niets.
+    problem: >-
+        Iemand vraagt een AI-assistent wat er dit weekend bij jullie te doen is. Het antwoord komt
+        van een oude pagina of een andere site, terwijl je agenda gewoon klopt.
+    does:
+        - >-
+            Je kiest welke categorieën meedoen, bijvoorbeeld agenda en nieuws. Een assistent kan daarin
+            zoeken op woorden en op datum, en krijgt bij elk antwoord de link naar je eigen pagina.
+        - >-
+            De plugin geeft alleen wat een bezoeker zonder account ook ziet. Extra velden doen pas mee
+            als je ze zelf vrijgeeft. Een limiet per minuut voorkomt dat je server het te druk krijgt.
+    needs:
+        - name: Website
+          value: Joomla 5.3.3 of nieuwer, of Joomla 6
+        - name: Server
+          value: PHP 8.1 of nieuwer
+          note: Een knop in de instellingen controleert of de server van buiten bereikbaar is.
+        - name: Optioneel
+          value: Agent Ready
+          note: Dan vinden AI-agents je MCP-server vanaf elke pagina.
+    install:
+        - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
+        - >-
+            Open de plugin en voeg een collectie toe: een naam, een beschrijving en de categorieën die
+            meedoen. Zonder collectie is er niets te zien.
+        - Klik op de knop om de verbinding te controleren. Het adres is `/mcp` op je eigen domein.
+
+en:
+    name: Public MCP
+    summary: Lets AI assistants search your events and news. Read-only.
+    from: '“What’s on this Saturday?”'
+    to: an answer from your own events
+    works: Joomla 5.3.3+ and 6
+    headline: AI assistants search your own events and news
+    lead: >-
+        A plugin that makes your Joomla site a public source for Claude, ChatGPT and other
+        assistants. They can search and read, and nothing else.
+    problem: >-
+        Someone asks an AI assistant what’s on at your place this weekend. The answer comes from an
+        old page or another site, while your own calendar is correct.
+    does:
+        - >-
+            You choose which categories take part, such as events and news. An assistant can search
+            them by words and by date, and gets the link to your own page with every answer.
+        - >-
+            The plugin only returns what a visitor without an account can see. Extra fields are left
+            out until you release them. A limit per minute keeps your server from getting too busy.
+    needs:
+        - name: Website
+          value: Joomla 5.3.3 or newer, or Joomla 6
+        - name: Server
+          value: PHP 8.1 or newer
+          note: A button in the settings checks whether the server can be reached from outside.
+        - name: Optional
+          value: Agent Ready
+          note: AI agents then find your MCP server from every page.
+    install:
+        - Download `{zip}` from GitHub and upload it via System → Install → Extensions.
+        - >-
+            Open the plugin and add a collection: a name, a description and the categories that take
+            part. Without a collection there is nothing to see.
+        - Click the button to check the connection. The address is `/mcp` on your own domain.

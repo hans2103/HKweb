@@ -7,6 +7,7 @@ import '../styles/components.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { OG_IMAGE, PERSON_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../data/site';
+import type { Lang } from '../lib/projecten';
 import { pagePath } from '../lib/url';
 
 interface Props {
@@ -14,6 +15,9 @@ interface Props {
     title?: string;
     description?: string;
     noindex?: boolean;
+    lang?: Lang;
+    /** Paths of this page in both languages, when it has a translation. */
+    alternates?: Record<Lang, string>;
     /** Open Graph type; `profile` adds the person's name (homepage). */
     ogType?: 'website' | 'profile' | 'article';
     /** schema.org data, rendered as a JSON-LD block (a data block, not script). */
@@ -24,15 +28,21 @@ const {
     title = `${PERSON_NAME}: frontend developer voor Joomla en Magento | ${SITE_NAME}`,
     description = SITE_DESCRIPTION,
     noindex = false,
+    lang = 'nl',
+    alternates,
     ogType = 'website',
     jsonLd
 } = Astro.props;
 
 const pageUrl = SITE_URL + pagePath(Astro.url);
+const t = {
+    nl: { skip: 'Naar hoofdinhoud', llms: 'Samenvatting voor AI-assistenten', locale: 'nl_NL' },
+    en: { skip: 'Skip to main content', llms: 'Summary for AI assistants', locale: 'en_GB' }
+}[lang];
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang={lang}>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,6 +52,13 @@ const pageUrl = SITE_URL + pagePath(Astro.url);
             <meta name="robots" content="noindex" />
         ) : (
             <link rel="canonical" href={pageUrl} />
+        )}
+        {alternates && (
+            <>
+                <link rel="alternate" hreflang="nl" href={SITE_URL + alternates.nl} />
+                <link rel="alternate" hreflang="en" href={SITE_URL + alternates.en} />
+                <link rel="alternate" hreflang="x-default" href={SITE_URL + alternates.en} />
+            </>
         )}
         <meta name="color-scheme" content="light dark" />
         <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
@@ -58,7 +75,7 @@ const pageUrl = SITE_URL + pagePath(Astro.url);
                 <meta property="profile:last_name" content="Kuijpers" />
             </>
         )}
-        <meta property="og:locale" content="nl_NL" />
+        <meta property="og:locale" content={t.locale} />
         <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:title" content={title} />
@@ -69,12 +86,7 @@ const pageUrl = SITE_URL + pagePath(Astro.url);
         <meta property="og:image:alt" content={OG_IMAGE.alt} />
         <meta name="twitter:card" content="summary_large_image" />
 
-        <link
-            rel="alternate"
-            type="text/plain"
-            href="/llms.txt"
-            title="Samenvatting voor AI-assistenten"
-        />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title={t.llms} />
         <link rel="sitemap" href="/sitemap.xml" />
         {jsonLd && (
             <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
@@ -82,12 +94,12 @@ const pageUrl = SITE_URL + pagePath(Astro.url);
     </head>
     <body>
         <a class="skip-link" href="#main">
-            Naar hoofdinhoud
+            {t.skip}
         </a>
-        <Header />
+        <Header lang={lang} alternates={alternates} />
         <main id="main" tabindex="-1">
             <slot />
         </main>
-        <Footer />
+        <Footer lang={lang} />
     </body>
 </html>

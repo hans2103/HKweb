@@ -1,6 +1,6 @@
 # Ontwerp: open source op hkweb.nl
 
-Datum: 19 december 2026. Status: wacht op akkoord.
+Datum: 19 december 2026. Status: goedgekeurd op 19 december 2026.
 
 ## Waarom
 
@@ -47,7 +47,8 @@ subdomein (meer vrijheid, maar dubbel onderhoud en een DNS-wijziging).
   Sansec, en een schoon rapport is geen garantie.
 - Changelog: alleen nieuwe functies en oplossingen. Issuenummers verdwijnen; regels die naar een
   andere repo verwijzen of over interne tooling gaan vallen weg. Wat het filter niet herkent, wordt
-  niet getoond. Blijft er van een versie niets over, dan staat er "Alleen documentatie en onderhoud". De taal blijft die van GitHub, met het juiste `lang`-attribuut.
+  niet getoond. Blijft er van een versie niets over, dan staat er "Alleen documentatie en onderhoud".
+  Heeft een versie tekst zonder herkenbare kop, dan verwijst de pagina naar de toelichting op GitHub. De taal blijft die van GitHub, met het juiste `lang`-attribuut.
 - Een GitHub Action start elke nacht een build via een Vercel deploy hook (secret
   `VERCEL_DEPLOY_HOOK`). Zonder secret doet de Action niets.
 

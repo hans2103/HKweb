@@ -69,7 +69,7 @@ nl:
           value: Wie beoordeelt, mag artikelen in die categorie publiceren
     install:
         - Download `{zip}` van GitHub en upload het via Systeem → Installeren → Extensies.
-        - Maak een geplande taak van het type `Import feed items` en voeg je bronnen toe.
+        - Maak een geplande taak van het type `Feed-items importeren` en voeg je bronnen toe.
         - >-
             Kies de categorie, de auteur en wie de mail krijgt. Vul het webadres van je site in.
 

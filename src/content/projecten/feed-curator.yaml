@@ -3,10 +3,6 @@ category: joomla
 licence: GPL-2.0+
 notesLang: nl
 related: [informanagement, public-mcp]
-image:
-    name: feed-curator-bron
-    width: 572
-    height: 772
 
 nl:
     name: Feed Curator
@@ -50,6 +46,9 @@ nl:
         - De geplande taak die de feeds ophaalt
         - De pagina waarop je plaatst of weggooit
     image:
+        name: feed-curator-bron-nl
+        width: 570
+        height: 802
         alt: >-
             Instellingen van één bron in Joomla: naam, adres van de feed, filter op trefwoorden en
             uitgesloten woorden
@@ -113,6 +112,9 @@ en:
         - The scheduled task that fetches the feeds
         - The page where you publish or discard
     image:
+        name: feed-curator-bron
+        width: 572
+        height: 772
         alt: >-
             Settings of one source in Joomla: name, feed address, keyword filter and excluded words
         caption: One source in the Joomla administrator, with sample data.

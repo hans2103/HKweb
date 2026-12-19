@@ -193,7 +193,7 @@ const jsonLd = {
     )}
 
     <section class="project-section" aria-labelledby="wat-titel">
-        <div class:list={['container', { 'with-image': data.image }]}>
+        <div class:list={['container', { 'with-image': text.image }]}>
             <div class="flow">
                 <h2 id="wat-titel">{text.doesTitle ?? t.does}</h2>
                 <div class="project-does">
@@ -212,16 +212,16 @@ const jsonLd = {
                     </>
                 )}
             </div>
-            {data.image && text.image && (
+            {text.image && (
                 <figure class="shot">
                     <picture>
-                        <source type="image/avif" srcset={projectImage(data.image.name, 'avif')} />
-                        <source type="image/webp" srcset={projectImage(data.image.name, 'webp')} />
+                        <source type="image/avif" srcset={projectImage(text.image.name, 'avif')} />
+                        <source type="image/webp" srcset={projectImage(text.image.name, 'webp')} />
                         <img
-                            src={projectImage(data.image.name, 'png')}
+                            src={projectImage(text.image.name, 'png')}
                             alt={text.image.alt}
-                            width={data.image.width}
-                            height={data.image.height}
+                            width={text.image.width}
+                            height={text.image.height}
                             loading="lazy"
                             decoding="async"
                         />

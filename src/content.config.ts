@@ -77,7 +77,16 @@ const projectText = z.strictObject({
     does: z.array(z.string()).min(1),
     // The separate extensions in a package.
     contains: z.array(z.string()).optional(),
-    image: z.strictObject({ alt: z.string(), caption: z.string() }).optional(),
+    // Screenshot in this language, sample data only: images/projecten/<name>.png.
+    image: z
+        .strictObject({
+            name: z.string(),
+            width: z.number(),
+            height: z.number(),
+            alt: z.string(),
+            caption: z.string()
+        })
+        .optional(),
     needs: z
         .array(z.strictObject({ name: z.string(), value: z.string(), note: z.string().optional() }))
         .min(1),
@@ -96,10 +105,6 @@ const projecten = defineCollection({
         // Language of the release notes on GitHub.
         notesLang: z.enum(['nl', 'en']),
         related: z.array(reference('projecten')),
-        // Screenshot with sample data only: images/projecten/<name>.png.
-        image: z
-            .strictObject({ name: z.string(), width: z.number(), height: z.number() })
-            .optional(),
         nl: projectText,
         en: projectText
     })

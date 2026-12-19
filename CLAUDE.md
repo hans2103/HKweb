@@ -51,6 +51,7 @@ Plain CSS in `src/styles/`, imported once in `Base.astro` and bundled into one f
 - Fonts: `system-ui` stack, no web fonts.
 - Also used: native nesting, container queries (work grid, featured card), `:has()` (card hover/focus), logical properties, `color-mix()`, `text-wrap: balance|pretty`, cross-document view transitions (`@view-transition`, reduced motion respected).
 - `astro.config.mjs` sets `vite.build.cssTarget` to browsers with `light-dark()`; lower targets make Lightning CSS rewrite it into a large fallback.
+- Motion: tokens `--duration`, `--ease` and `--underline*`. Links animate `text-decoration-thickness`, `text-underline-offset` and colour (lengths, not `from-font`, which cannot be animated). Blocks below the fold rise in with `animation-timeline: view()` (`rise` at the end of `components.css`): `translate` only, never opacity (contrast check in Lighthouse), and never on the hero or another LCP element. Movement always inside `prefers-reduced-motion: no-preference`.
 - Never use a `style` attribute (the CSP forbids inline styles); the tests fail on one.
 
 ### Zero client-side JavaScript

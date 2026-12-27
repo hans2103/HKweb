@@ -19,7 +19,8 @@ const werk = defineCollection({
             'eigen klant',
             'eigen product',
             'met Perfect Web Team',
-            'vrijwilligerswerk'
+            'vrijwilligerswerk',
+            'als sponsor'
         ]),
         // File name (without extension) in images/werk/; see scripts/generate-images.mjs.
         image: z.string(),

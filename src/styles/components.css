@@ -493,7 +493,7 @@
         }
     }
 
-    /* Seven own projects: three large, then four. */
+    /* Eight own projects: two rows of four, or four rows of two. */
     .werk-grid {
         display: grid;
         gap: var(--space-l) var(--space-m);
@@ -502,36 +502,16 @@
         list-style: none;
 
         @container (inline-size > 34rem) {
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-
-            > li {
-                grid-column: span 3;
-            }
-
-            > li:nth-child(n + 5) {
-                grid-column: span 2;
-            }
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         @container (inline-size > 60rem) {
-            grid-template-columns: repeat(12, minmax(0, 1fr));
-
-            > li {
-                grid-column: span 4;
-            }
-
-            > li:nth-child(n + 4) {
-                grid-column: span 3;
-            }
+            grid-template-columns: repeat(4, minmax(0, 1fr));
         }
     }
 
     .werk-grid.werk-grid--small {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        > li {
-            grid-column: auto;
-        }
 
         @container (inline-size > 50rem) {
             grid-template-columns: repeat(4, minmax(0, 1fr));
